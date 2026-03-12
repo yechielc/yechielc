@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GEO_Pre_pregnancy_journeys</fullName>
+    <columns>NAME</columns>
+    <columns>Account_Number__c</columns>
+    <columns>Clinic__c</columns>
+    <columns>Household__c</columns>
+    <columns>Journey_Stage__c</columns>
+    <columns>Current_Step__c</columns>
+    <columns>Contract_Signed_Date__c</columns>
+    <columns>Territory__c</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <columns>Plan__c</columns>
+    <columns>Household_Country__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Journey_Stage__c</field>
+        <operation>equals</operation>
+        <value>New,Pre-pregnancy,Journey on Hold</value>
+    </filters>
+    <filters>
+        <field>Program_Destination__c</field>
+        <operation>equals</operation>
+        <value>Georgia - Chachava,Georgia - GGRC,Georgia - Zhordania</value>
+    </filters>
+    <label>GEO  -Pre pregnancy journeys</label>
+</ListView>

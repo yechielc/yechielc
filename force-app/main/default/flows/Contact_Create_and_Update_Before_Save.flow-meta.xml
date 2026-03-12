@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Salutation_back_to_empty</name>
+        <label>Assign Salutation back to empty</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Salutation</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Remove_the_previous_salutation</name>
+        <label>Remove the previous salutation</label>
+        <locationX>314</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.FirstName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FirstNameClean</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Update_the_first_name_with_salutation</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_the_first_name_with_salutation</name>
+        <label>Update the first name with salutation</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.FirstName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FirstNameFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Salutation_back_to_empty</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_if_the_Salutation_was_changed</name>
+        <label>Check if the Salutation was changed</label>
+        <locationX>446</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>Salutation did not change</defaultConnectorLabel>
+        <rules>
+            <name>Salutation_was_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Salutation</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Salutation</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Remove_the_previous_salutation</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Salutation was changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_there_s_a_value_in_Salutation</name>
+        <label>Check if there&apos;s a value in Salutation</label>
+        <locationX>501</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Salutation is not Not Populated</defaultConnectorLabel>
+        <rules>
+            <name>Salutation_populated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Salutation</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Contains_one_of_the_first_salutations</targetReference>
+            </connector>
+            <label>Salutation populated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks if the first name already contains a salutation or not</description>
+        <name>Contains_one_of_the_first_salutations</name>
+        <label>Contains one of the first salutations</label>
+        <locationX>248</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_the_Salutation_was_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Populated</defaultConnectorLabel>
+        <rules>
+            <name>Not_contains</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>BeginsFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_the_first_name_with_salutation</targetReference>
+            </connector>
+            <label>Not contains</label>
+        </rules>
+    </decisions>
+    <description>Neev - 4.8.2024 - Update first name with the Salutation before the first name</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>BeginsFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+    OR(
+        BEGINS({!$Record.FirstName}, &quot;Mr.&quot;),
+        BEGINS({!$Record.FirstName}, &quot;Ms.&quot;),
+        BEGINS({!$Record.FirstName}, &quot;Mrs.&quot;),
+        BEGINS({!$Record.FirstName}, &quot;Dr.&quot;),
+        BEGINS({!$Record.FirstName}, &quot;Prof.&quot;)
+    ),
+    true,
+    false
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FirstNameClean</name>
+        <dataType>String</dataType>
+        <expression>IF(
+
+  CONTAINS({!$Record.FirstName}, &quot;.&quot;),
+
+  TRIM(MID({!$Record.FirstName}, FIND(&quot;.&quot;, {!$Record.FirstName}) + 2, LEN({!$Record.FirstName}))),
+
+  {!$Record.FirstName}
+
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FirstNameFormula</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!$Record.Salutation}) + &quot; &quot;+ {!$Record.FirstName}</expression>
+    </formulas>
+    <interviewLabel>Contact Create and Update Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Create and Update Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>375</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_there_s_a_value_in_Salutation</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

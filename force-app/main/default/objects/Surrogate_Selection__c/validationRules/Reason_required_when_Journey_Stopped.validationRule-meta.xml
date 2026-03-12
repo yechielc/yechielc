@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_required_when_Journey_Stopped</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR( IP_Stopped_the_Journey__c , Surrogate_Stopped_the_Journey__c )</errorConditionFormula>
+    <errorMessage>&apos;Reason for Stopping&apos; is required. Please select one of the options.</errorMessage>
+</ValidationRule>

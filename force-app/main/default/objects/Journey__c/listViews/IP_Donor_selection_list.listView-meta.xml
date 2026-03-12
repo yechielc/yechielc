@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IP_Donor_selection_list</fullName>
+    <columns>Household_Priority_List__c</columns>
+    <columns>Account_Number__c</columns>
+    <columns>DEL_First_IP_Name_TEXT__c</columns>
+    <columns>DEL_Second_IP_Name_TEXT__c</columns>
+    <columns>Plan__c</columns>
+    <columns>Donor_Priority_11__c</columns>
+    <columns>Comment_Priority_1__c</columns>
+    <columns>Donor_Priority_22__c</columns>
+    <columns>Comment_Priority_2__c</columns>
+    <columns>Donor_Priority_33__c</columns>
+    <columns>Comment_Priority_3__c</columns>
+    <columns>Donor_Priority_44__c</columns>
+    <columns>Comment_Priority_4__c</columns>
+    <columns>Donor_Priority_55__c</columns>
+    <columns>Comment_Priority_5__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Program_Destination__c</field>
+        <operation>equals</operation>
+        <value>Colombia</value>
+    </filters>
+    <filters>
+        <field>Journey_Stage_OLD__c</field>
+        <operation>contains</operation>
+        <value>Pre-pregnancy,Active</value>
+    </filters>
+    <filters>
+        <field>Household_Priority_List__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2022</value>
+    </filters>
+    <filters>
+        <field>Household_Priority_List__c</field>
+        <operation>lessThan</operation>
+        <value>3/1/2022</value>
+    </filters>
+    <label>COL- IP Donor Priority list</label>
+    <sharedTo>
+        <group>Colombia_Team</group>
+    </sharedTo>
+</ListView>

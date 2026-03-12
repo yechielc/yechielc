@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program_Destination__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Program/Destination</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Albania</fullName>
+                <default>true</default>
+                <label>Albania</label>
+            </value>
+            <value>
+                <fullName>Albania + Colombia</fullName>
+                <default>false</default>
+                <label>Albania + Colombia</label>
+            </value>
+            <value>
+                <fullName>Argentina</fullName>
+                <default>false</default>
+                <label>Argentina</label>
+            </value>
+            <value>
+                <fullName>Armenia</fullName>
+                <default>false</default>
+                <label>Armenia</label>
+            </value>
+            <value>
+                <fullName>Canada</fullName>
+                <default>false</default>
+                <label>Canada</label>
+            </value>
+            <value>
+                <fullName>Colombia</fullName>
+                <default>false</default>
+                <label>Colombia</label>
+            </value>
+            <value>
+                <fullName>Georgia - Chachava</fullName>
+                <default>false</default>
+                <label>Georgia - Chachava</label>
+            </value>
+            <value>
+                <fullName>Georgia - GGRC</fullName>
+                <default>false</default>
+                <label>Georgia - GGRC</label>
+            </value>
+            <value>
+                <fullName>Georgia - Zhordania</fullName>
+                <default>false</default>
+                <label>Georgia - Zhordania</label>
+            </value>
+            <value>
+                <fullName>India</fullName>
+                <default>false</default>
+                <label>India</label>
+            </value>
+            <value>
+                <fullName>Israel</fullName>
+                <default>false</default>
+                <label>Israel</label>
+            </value>
+            <value>
+                <fullName>Mexico</fullName>
+                <default>false</default>
+                <label>Mexico</label>
+            </value>
+            <value>
+                <fullName>Nepal- Grande Clinic</fullName>
+                <default>false</default>
+                <label>Nepal- Grande Clinic</label>
+            </value>
+            <value>
+                <fullName>Thailand</fullName>
+                <default>false</default>
+                <label>Thailand</label>
+            </value>
+            <value>
+                <fullName>Ukraine</fullName>
+                <default>false</default>
+                <label>Ukraine</label>
+            </value>
+            <value>
+                <fullName>UKR-Alice</fullName>
+                <default>false</default>
+                <label>UKR-Alice</label>
+            </value>
+            <value>
+                <fullName>UKR-AMC</fullName>
+                <default>false</default>
+                <label>UKR-AMC</label>
+            </value>
+            <value>
+                <fullName>UKR-IVMED</fullName>
+                <default>false</default>
+                <label>UKR-IVMED</label>
+            </value>
+            <value>
+                <fullName>UKR-Nadiya</fullName>
+                <default>false</default>
+                <label>UKR-Nadiya</label>
+            </value>
+            <value>
+                <fullName>Unknown</fullName>
+                <default>false</default>
+                <label>Unknown</label>
+            </value>
+            <value>
+                <fullName>USA</fullName>
+                <default>false</default>
+                <label>USA</label>
+            </value>
+            <value>
+                <fullName>USA- Western fertility</fullName>
+                <default>false</default>
+                <label>USA- Western fertility</label>
+            </value>
+            <value>
+                <fullName>Viva Others</fullName>
+                <default>false</default>
+                <label>Viva Others</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

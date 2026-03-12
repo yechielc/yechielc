@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tammuz_Org__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  /* At least one destination has a value? */
+  OR(
+    NOT(ISBLANK(TEXT(Program_Destination__c))),
+    NOT(ISBLANK(TEXT(Process_1_Program_Destination__c))),
+    NOT(ISBLANK(TEXT(Process_2_Program_Destination__c)))
+  ),
+  /* Decide the label */
+  IF(
+    /* All non-blank are in the USA-set -&gt; Surrogate Plus */
+    AND(
+      OR(
+        ISBLANK(TEXT(Program_Destination__c)),
+        OR(
+          ISPICKVAL(Program_Destination__c, &quot;USA&quot;),
+          ISPICKVAL(Program_Destination__c, &quot;USA- Western fertility&quot;),
+          ISPICKVAL(Program_Destination__c, &quot;USA- Nefi&quot;),
+          ISPICKVAL(Program_Destination__c, &quot;USA- Center4fertility&quot;)
+        )
+      ),
+      OR(
+        ISBLANK(TEXT(Process_1_Program_Destination__c)),
+        OR(
+          ISPICKVAL(Process_1_Program_Destination__c, &quot;USA&quot;),
+          ISPICKVAL(Process_1_Program_Destination__c, &quot;USA- Western fertility&quot;),
+          ISPICKVAL(Process_1_Program_Destination__c, &quot;USA- Nefi&quot;),
+          ISPICKVAL(Process_1_Program_Destination__c, &quot;USA- Center4fertility&quot;)
+        )
+      ),
+      OR(
+        ISBLANK(TEXT(Process_2_Program_Destination__c)),
+        OR(
+          ISPICKVAL(Process_2_Program_Destination__c, &quot;USA&quot;),
+          ISPICKVAL(Process_2_Program_Destination__c, &quot;USA- Western fertility&quot;),
+          ISPICKVAL(Process_2_Program_Destination__c, &quot;USA- Nefi&quot;),
+          ISPICKVAL(Process_2_Program_Destination__c, &quot;USA- Center4fertility&quot;)
+        )
+      )
+    ),
+    &quot;Surrogacy Plus&quot;,
+    IF(
+      /* All non-blank are NOT in the USA-set -&gt; Tammuz */
+      AND(
+        OR(
+          ISBLANK(TEXT(Program_Destination__c)),
+          NOT(
+            OR(
+              ISPICKVAL(Program_Destination__c, &quot;USA&quot;),
+              ISPICKVAL(Program_Destination__c, &quot;USA- Western fertility&quot;),
+              ISPICKVAL(Program_Destination__c, &quot;USA- Nefi&quot;),
+              ISPICKVAL(Program_Destination__c, &quot;USA- Center4fertility&quot;)
+            )
+          )
+        ),
+        OR(
+          ISBLANK(TEXT(Process_1_Program_Destination__c)),
+          NOT(
+            OR(
+              ISPICKVAL(Process_1_Program_Destination__c, &quot;USA&quot;),
+              ISPICKVAL(Process_1_Program_Destination__c, &quot;USA- Western fertility&quot;),
+              ISPICKVAL(Process_1_Program_Destination__c, &quot;USA- Nefi&quot;),
+              ISPICKVAL(Process_1_Program_Destination__c, &quot;USA- Center4fertility&quot;)
+            )
+          )
+        ),
+        OR(
+          ISBLANK(TEXT(Process_2_Program_Destination__c)),
+          NOT(
+            OR(
+              ISPICKVAL(Process_2_Program_Destination__c, &quot;USA&quot;),
+              ISPICKVAL(Process_2_Program_Destination__c, &quot;USA- Western fertility&quot;),
+              ISPICKVAL(Process_2_Program_Destination__c, &quot;USA- Nefi&quot;),
+              ISPICKVAL(Process_2_Program_Destination__c, &quot;USA- Center4fertility&quot;)
+            )
+          )
+        )
+      ),
+      &quot;Tammuz&quot;,
+      /* Otherwise it&apos;s a mix -&gt; Both */
+      &quot;Both&quot;
+    )
+  ),
+  /* All three empty -&gt; leave blank */
+  &quot;&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Tammuz Org</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

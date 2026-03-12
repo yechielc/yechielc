@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Payment_Plan__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Related Payment Plan</label>
+    <lookupFilter>
+        <active>false</active>
+        <filterItems>
+            <field>$Source.Financial_Log__c</field>
+            <operation>equals</operation>
+            <valueField>Payment_Request__c.Financial_Log__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Payment_Request__c</referenceTo>
+    <relationshipLabel>Additional Payments</relationshipLabel>
+    <relationshipName>Payment_Plans</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Donor_Selection__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Donor Selection</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>$Source.Journey__c</field>
+            <operation>equals</operation>
+            <valueField>Donor_Selection__c.Journey__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Donor_Selection__c.Donor__r.Status__c</field>
+            <operation>notEqual</operation>
+            <value>Inactive, Not relevant</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Donor_Selection__c</referenceTo>
+    <relationshipLabel>Donor Selection</relationshipLabel>
+    <relationshipName>Fertilization</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

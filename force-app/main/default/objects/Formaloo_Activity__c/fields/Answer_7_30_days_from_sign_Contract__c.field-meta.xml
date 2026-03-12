@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Answer_7_30_days_from_sign_Contract__c</fullName>
+    <description>7. Is there anything else you think we should know before we move forward?
+7. האם יש משהו שחשוב שנדע בשלב הזה לקראת השלבים הבאים של התהליך?</description>
+    <inlineHelpText>7. Is there anything else you think we should know before we move forward?
+7. האם יש משהו שחשוב שנדע בשלב הזה לקראת השלבים הבאים של התהליך?</inlineHelpText>
+    <label>Answer 7 - 30 days from sign Contract</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

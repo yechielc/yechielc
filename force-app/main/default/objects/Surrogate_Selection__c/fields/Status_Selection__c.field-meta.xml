@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Selection__c</fullName>
+    <label>Status Selection</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>true</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>Surrogate profile sent to IP</fullName>
+                <default>false</default>
+                <label>Surrogate profile sent to IP</label>
+            </value>
+            <value>
+                <fullName>IP profile sent to Surrogate</fullName>
+                <default>false</default>
+                <label>IP profile sent to Surrogate</label>
+            </value>
+            <value>
+                <fullName>Skype call</fullName>
+                <default>false</default>
+                <label>Skype call</label>
+            </value>
+            <value>
+                <fullName>Match</fullName>
+                <default>false</default>
+                <label>Match</label>
+            </value>
+            <value>
+                <fullName>Medical screening</fullName>
+                <default>false</default>
+                <label>Medical screening</label>
+            </value>
+            <value>
+                <fullName>Legal agreement</fullName>
+                <default>false</default>
+                <label>Legal agreement</label>
+            </value>
+            <value>
+                <fullName>Failed Match</fullName>
+                <default>false</default>
+                <label>Failed Match</label>
+            </value>
+            <value>
+                <fullName>Inactive</fullName>
+                <default>false</default>
+                <label>Inactive</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

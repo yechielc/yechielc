@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_Services_process_2__c</fullName>
+    <label>Process 2 - Additional Services</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1PGS</fullName>
+                <default>false</default>
+                <label>PGS</label>
+            </value>
+            <value>
+                <fullName>Wash sperm</fullName>
+                <default>false</default>
+                <label>Wash sperm</label>
+            </value>
+            <value>
+                <fullName>Eggs split</fullName>
+                <default>false</default>
+                <label>Eggs split</label>
+            </value>
+            <value>
+                <fullName>Shipment (sperm/ embryos)</fullName>
+                <default>false</default>
+                <label>Shipment (sperm/ embryos)</label>
+            </value>
+            <value>
+                <fullName>South Africa donor</fullName>
+                <default>false</default>
+                <label>South Africa donor</label>
+            </value>
+            <value>
+                <fullName>Gender selection</fullName>
+                <default>false</default>
+                <label>Gender selection</label>
+            </value>
+            <value>
+                <fullName>Not included Expenses</fullName>
+                <default>false</default>
+                <label>Not included Expenses</label>
+            </value>
+            <value>
+                <fullName>2nd process parallel to the first</fullName>
+                <default>false</default>
+                <label>2nd process parallel to the first</label>
+            </value>
+            <value>
+                <fullName>Additional payment</fullName>
+                <default>false</default>
+                <label>Additional payment</label>
+            </value>
+            <value>
+                <fullName>Premium Donor</fullName>
+                <default>false</default>
+                <label>Premium Donor</label>
+            </value>
+            <value>
+                <fullName>HIV compensation</fullName>
+                <default>false</default>
+                <label>HIV compensation</label>
+            </value>
+            <value>
+                <fullName>Surrogate -Additional compensation</fullName>
+                <default>false</default>
+                <label>Surrogate -Additional compensation</label>
+            </value>
+            <value>
+                <fullName>Two Sperm Source Embryos per Transfer</fullName>
+                <default>false</default>
+                <label>Two Sperm Source Embryos per Transfer</label>
+            </value>
+            <value>
+                <fullName>PGS</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>PGS</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

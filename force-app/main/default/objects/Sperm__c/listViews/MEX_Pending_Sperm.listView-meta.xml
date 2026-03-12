@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MEX_Pending_Sperm</fullName>
+    <columns>NAME</columns>
+    <columns>Intended_Parent__c</columns>
+    <columns>Journey__c</columns>
+    <columns>Current_Sperm_Location__c</columns>
+    <columns>Destination_Clinic__c</columns>
+    <columns>Sperm_Collection_Date__c</columns>
+    <columns>Number_of_Vials_Straws__c</columns>
+    <columns>Shipping_Date__c</columns>
+    <columns>Shipment_docs_complete__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Journey__c</field>
+        <operation>contains</operation>
+        <value>MEX</value>
+    </filters>
+    <label>MEX - Pending Sperm</label>
+</ListView>

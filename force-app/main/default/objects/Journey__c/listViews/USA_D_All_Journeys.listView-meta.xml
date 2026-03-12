@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>USA_D_All_Journeys</fullName>
+    <booleanFilter>1 AND (2 OR 3) AND 4</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Clinic__c</columns>
+    <columns>Account_Number__c</columns>
+    <columns>Household__c</columns>
+    <columns>Plan__c</columns>
+    <columns>Current_step_process_1__c</columns>
+    <columns>Current_step_process_2__c</columns>
+    <columns>Household_Country__c</columns>
+    <columns>Territory__c</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Program_Destination__c</field>
+        <operation>contains</operation>
+        <value>USA</value>
+    </filters>
+    <filters>
+        <field>Status_process_1__c</field>
+        <operation>equals</operation>
+        <value>New,Pre-pregnancy,Active pregnancy,Process on Hold,Process to be started - 2 Years,Process to be started - 5 Years</value>
+    </filters>
+    <filters>
+        <field>Status_process_2__c</field>
+        <operation>equals</operation>
+        <value>New,Pre-pregnancy,Active pregnancy,Process on Hold,Process to be started - 2 Years,Process to be started - 5 Years</value>
+    </filters>
+    <filters>
+        <field>Case_Manager__c</field>
+        <operation>equals</operation>
+        <value>Derick Weaver</value>
+    </filters>
+    <label>TEST USA D. - All Active Journeys</label>
+    <sharedTo>
+        <group>PM_User_SP</group>
+    </sharedTo>
+</ListView>

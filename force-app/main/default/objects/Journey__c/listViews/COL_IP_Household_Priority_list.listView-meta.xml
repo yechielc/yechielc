@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COL_IP_Household_Priority_list</fullName>
+    <columns>Additional_Service_Date__c</columns>
+    <columns>Additional_Service_Comment__c</columns>
+    <columns>Account_Number__c</columns>
+    <columns>Household__c</columns>
+    <columns>DEL_First_IP_Name_TEXT__c</columns>
+    <columns>DEL_Second_IP_Name_TEXT__c</columns>
+    <columns>Plan__c</columns>
+    <columns>Current_Step__c</columns>
+    <columns>NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Program_Destination__c</field>
+        <operation>equals</operation>
+        <value>Colombia</value>
+    </filters>
+    <filters>
+        <field>Journey_Stage_OLD__c</field>
+        <operation>contains</operation>
+        <value>Pre-pregnancy</value>
+    </filters>
+    <filters>
+        <field>Current_step_process_2__c</field>
+        <operation>equals</operation>
+        <value>Waiting For Donors Options From IP</value>
+    </filters>
+    <filters>
+        <field>Current_step_process_1__c</field>
+        <operation>equals</operation>
+        <value>Waiting For Donors Options From IP</value>
+    </filters>
+    <label>COL- Waiting List SM Match</label>
+    <sharedTo>
+        <group>Colombia_Team</group>
+    </sharedTo>
+</ListView>

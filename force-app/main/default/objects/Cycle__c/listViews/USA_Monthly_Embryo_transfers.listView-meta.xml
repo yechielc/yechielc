@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>USA_Monthly_Embryo_transfers</fullName>
+    <columns>NAME</columns>
+    <columns>Account_Number__c</columns>
+    <columns>Household__c</columns>
+    <columns>Intended_Parent__c</columns>
+    <columns>ET_Date__c</columns>
+    <columns>ET_Number_of_Embryos__c</columns>
+    <columns>Status__c</columns>
+    <columns>Sub_Status__c</columns>
+    <columns>Pregnancy_Week_Days__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ET_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>6/1/2025</value>
+    </filters>
+    <filters>
+        <field>ET_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>6/30/2025</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>WFI,Western fertility,oma,ccrh</value>
+    </filters>
+    <label>USA - Monthly Embryo transfers</label>
+    <sharedTo>
+        <group>USA_HQ_Team</group>
+    </sharedTo>
+</ListView>

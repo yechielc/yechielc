@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Notify Avraham on a new Journey</description>
+        <name>Send_Email_To_Finance</name>
+        <label>Send Email To Finance</label>
+        <locationX>446</locationX>
+        <locationY>1139</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Recipient_Email_Adress_Var</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>support@tammuz.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>Subject_Template</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Email_Body_Template</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ccRecipientAddressList</name>
+            <value>
+                <elementReference>CC_email</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>1.0.1</versionString>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Email</name>
+        <label>Assign Email</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>Recipient_Email_Adress_Var</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>niv.aminov@tammuz.com</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_Email_To_Finance</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Email_to_Lena</name>
+        <label>Assign Email to Lena</label>
+        <locationX>578</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>Recipient_Email_Adress_Var</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>lena.saadon@tammuz.com</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CC_email</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>raz.shpitzner@tammuz.com</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_Email_To_Finance</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Email_to_Niv</name>
+        <label>Assign Email to Niv</label>
+        <locationX>314</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>Recipient_Email_Adress_Var</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>niv.aminov@tammuz.com</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_Email_To_Finance</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Jouney_s_Program_Destination</name>
+        <label>Jouney&apos;s Program Destination</label>
+        <locationX>446</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Rest of the World</defaultConnectorLabel>
+        <rules>
+            <name>Israel_USA</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Israel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>USA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>USA- Western fertility</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email</targetReference>
+            </connector>
+            <label>Israel / USA</label>
+        </rules>
+        <rules>
+            <name>Colombia_Argentina_Mexico_Georgia_Armenia</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Georgia</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Mexico</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Colombia</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Argentina</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Armenia</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Journey_s_Territory</targetReference>
+            </connector>
+            <label>Colombia / Argentina / Mexico / Georgia / Armenia</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Journey_s_Territory</name>
+        <label>Journey&apos;s Territory</label>
+        <locationX>446</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Email_to_Lena</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Rest of the world</defaultConnectorLabel>
+        <rules>
+            <name>Israel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Territory__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Israel</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email_to_Niv</targetReference>
+            </connector>
+            <label>Israel</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>There_is_connected_Opp</name>
+        <label>There is connected Opp?</label>
+        <locationX>776</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>There is no connected opportunity</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Connected_Opp</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_related_opportunity_records</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Journey_Additional_Services_field</targetReference>
+            </connector>
+            <label>Yes, Connected Opp</label>
+        </rules>
+    </decisions>
+    <description>[17/11/2025] - Subscribe Niv instead of Avraham
+[Rotem][16.03.22] - The &quot;Additional Services&quot; field (Journey object) is updated according to the &quot;Additional Services&quot;  (Opportunity object).
+[Neev] [13/05/2025] - Transferred the Process builder Journey PB and modified the conditions, also updated the flow API version to 64
+[Neev] [20/05/2025] - A version that tries to include Lena and Raz in the same variable</description>
+    <environments>Default</environments>
+    <interviewLabel>Journey : After Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Journey : After Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_related_opportunity_records</name>
+        <label>Get related opportunity records</label>
+        <locationX>776</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>There_is_connected_Opp</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Opportunity__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Journey_Additional_Services_field</name>
+        <label>Update Journey.Additional Services field</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Jouney_s_Program_Destination</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Additional_Services__c</field>
+            <value>
+                <elementReference>Get_related_opportunity_records.Additional_Services__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Journey__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>650</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_related_opportunity_records</targetReference>
+        </connector>
+        <object>Journey__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Email_Body_Template</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi,
+
+New Journey created: https://tammuzfamily.lightning.force.com/{!$Record.Id}
+
+New Financial Log created: https://tammuzfamily.my.salesforce.com/{!$Record.Financial_Log__c}
+
+{!$Record.Program_Destination__c} | {!$Record.Plan__c}
+
+Household: https://tammuzfamily.lightning.force.com/{!$Record.Household__c}
+
+IP 1: {!$Record.First_IP_Name_TXT__c}
+IP 2: {!$Record.Second_IP_Name_TXT__c}
+
+Territory: {!$Record.Territory__c}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Subject_Template</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>New Journey and Financial Log created |{!$Record.Household__r.Name} | {!$Record.Name} | {!$Record.Plan__c}</text>
+    </textTemplates>
+    <variables>
+        <name>CC_email</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Recipient_Email_Adress_Var</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

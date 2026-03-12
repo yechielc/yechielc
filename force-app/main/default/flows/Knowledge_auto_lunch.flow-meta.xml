@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Journey_or_Opportunity</name>
+        <label>Journey or Opportunity</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Opportunity</defaultConnectorLabel>
+        <rules>
+            <name>Journey</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Object</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Journey</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Journeys</targetReference>
+            </connector>
+            <label>Journey</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Knowledge auto lunch {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Knowledge auto lunch</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Journeys</name>
+        <label>Get Journeys</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Journey__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Journey_or_Opportunity</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Object</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

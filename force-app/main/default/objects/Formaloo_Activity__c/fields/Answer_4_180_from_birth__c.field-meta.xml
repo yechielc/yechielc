@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Answer_4_180_from_birth__c</fullName>
+    <description>4. Would you consider starting another journey with Tammuz Family in the future?
+4.     האם תשקול/י לצאת למסע נוסף עם תמוז בעתיד?</description>
+    <inlineHelpText>4. Would you consider starting another journey with Tammuz Family in the future?
+4.     האם תשקול/י לצאת למסע נוסף עם תמוז בעתיד?</inlineHelpText>
+    <label>Answer 4 - 180 from birth</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Yes</fullName>
+                <default>false</default>
+                <label>Yes</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Maybe</fullName>
+                <default>false</default>
+                <label>Maybe</label>
+            </value>
+            <value>
+                <fullName>כן</fullName>
+                <default>false</default>
+                <label>כן</label>
+            </value>
+            <value>
+                <fullName>לא</fullName>
+                <default>false</default>
+                <label>לא</label>
+            </value>
+            <value>
+                <fullName>אולי</fullName>
+                <default>false</default>
+                <label>אולי</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

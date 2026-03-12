@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COL_Active_journey</fullName>
+    <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+    <columns>Household_Priority_List__c</columns>
+    <columns>NAME</columns>
+    <columns>Account_Number__c</columns>
+    <columns>Household__c</columns>
+    <columns>Plan__c</columns>
+    <columns>Stage_Formula__c</columns>
+    <columns>Current_step_process_1__c</columns>
+    <columns>Current_step_process_2__c</columns>
+    <columns>Additional_Services__c</columns>
+    <columns>Household_Country__c</columns>
+    <columns>Clinic_First_Visit__c</columns>
+    <columns>Shipmant_Date__c</columns>
+    <columns>OWNER.ALIAS</columns>
+    <columns>Territory__c</columns>
+    <columns>Contract_Signed_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Program_Destination__c</field>
+        <operation>equals</operation>
+        <value>Colombia</value>
+    </filters>
+    <filters>
+        <field>Status_process_1__c</field>
+        <operation>equals</operation>
+        <value>Process on Hold,New,Pre-pregnancy,Active pregnancy,Process to be started - 2 Years,Process to be started - 5 Years</value>
+    </filters>
+    <filters>
+        <field>Status_process_2__c</field>
+        <operation>equals</operation>
+        <value>Process on Hold,New,Pre-pregnancy,Active pregnancy,Process to be started - 2 Years,Process to be started - 5 Years</value>
+    </filters>
+    <label>COL - Active journey</label>
+</ListView>

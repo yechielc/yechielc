@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Status_On_Hold</fullName>
+    <active>true</active>
+    <description>if payment_status__c = On Hold --&gt; &apos;Resume date&apos; OR &apos;Related Payment Plan&apos; need to be filled.</description>
+    <errorConditionFormula>AND (
+ISPICKVAL( Payment_Status__c , &quot;On Hold&quot;),
+ISBLANK( Resume_date__c ),
+ISBLANK( Related_Payment_Plan__c ),
+ Modified_automatically__c = False)</errorConditionFormula>
+    <errorDisplayField>Payment_Status__c</errorDisplayField>
+    <errorMessage>You can&apos;t change the status to On Hold without filling Resume Date or Related Payment Plan</errorMessage>
+</ValidationRule>

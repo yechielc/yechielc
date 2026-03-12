@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Shipping_Date_is_Populated</name>
+        <label>Shipping Date is Populated?</label>
+        <locationX>689</locationX>
+        <locationY>461</locationY>
+        <defaultConnector>
+            <targetReference>Status_Equal_Complete</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>YES</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Shipping_Date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Shipping_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Shipment</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Change_Status_to_Shipment_scheduled</targetReference>
+            </connector>
+            <label>YES</label>
+        </rules>
+        <rules>
+            <name>status_pending_without_shipment_date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Shipment</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Shipping_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Status_Equal_Complete</targetReference>
+            </connector>
+            <label>status pending without shipment date</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Status_Equal_Complete</name>
+        <label>Status Equal Complete</label>
+        <locationX>880</locationX>
+        <locationY>459</locationY>
+        <defaultConnector>
+            <targetReference>not_complete</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Change_destination</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Destination_Clinic__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Change destination</label>
+        </rules>
+        <rules>
+            <name>YES1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Complete</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Destination_Clinic_Current_Sperm_Location</targetReference>
+            </connector>
+            <label>YES</label>
+        </rules>
+    </decisions>
+    <description>16.10.2023: Yaniv - add outcome for Status = pending and shipment date is NULL 
+12.10.2023: Yaniv - delete criteria (is changed = true) + add outcome for changing destination clinic
+28.12.2022: Delete documents checkboxes updates</description>
+    <environments>Default</environments>
+    <interviewLabel>Sperm PB - After {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sperm After</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Change_Status_to_Shipment_scheduled</name>
+        <label>Change Status to Shipment scheduled</label>
+        <locationX>696</locationX>
+        <locationY>692</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Shipment scheduled</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Destination_Clinic_Current_Sperm_Location</name>
+        <label>Destination Clinic=Current Sperm Location</label>
+        <locationX>890</locationX>
+        <locationY>690</locationY>
+        <inputAssignments>
+            <field>Current_Sperm_Location__c</field>
+            <value>
+                <elementReference>$Record.Destination_Clinic__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>not_complete</name>
+        <label>not complete</label>
+        <locationX>987</locationX>
+        <locationY>270</locationY>
+        <inputAssignments>
+            <field>Current_Sperm_Location__c</field>
+            <value>
+                <elementReference>$Record.Sperm_Collection_Clinic__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>577</locationX>
+        <locationY>47</locationY>
+        <connector>
+            <targetReference>Shipping_Date_is_Populated</targetReference>
+        </connector>
+        <object>Sperm__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

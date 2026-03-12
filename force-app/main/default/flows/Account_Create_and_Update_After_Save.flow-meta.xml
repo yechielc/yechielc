@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Checks_if_Account_First_or_Second_Ip_is_changed</name>
+        <label>Checks if Account First or Second Ip is changed</label>
+        <locationX>534</locationX>
+        <locationY>731</locationY>
+        <defaultConnector>
+            <targetReference>Checks_if_Second_Ip_is_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>First_Ip_name_is_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.First_IP_Name__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_first_ip_txt</targetReference>
+            </connector>
+            <label>First Ip name is changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Checks_if_Account_number_is_null</name>
+        <label>Checks if Account number is null</label>
+        <locationX>380</locationX>
+        <locationY>1415</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Account_number_is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AccountNumber</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Record_Types</targetReference>
+            </connector>
+            <label>Account number is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Checks_if_Second_Ip_is_changed</name>
+        <label>Checks if Second Ip is changed</label>
+        <locationX>534</locationX>
+        <locationY>1031</locationY>
+        <defaultConnector>
+            <targetReference>Checks_if_Account_number_is_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Second_IP_is_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Second_IP_Name__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Second_IP_Txt</targetReference>
+            </connector>
+            <label>Second IP is changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>HouseHold_Record</name>
+        <label>HouseHold Record</label>
+        <locationX>182</locationX>
+        <locationY>1631</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>HouseHold_recordtype</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Get_Record_Types.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Account_Number</targetReference>
+            </connector>
+            <label>HouseHold recordtype</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks if marital status has changed and not equal to opportunity marital status value</description>
+        <name>Marital_Status_has_changed</name>
+        <label>Marital Status has changed</label>
+        <locationX>534</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Checks_if_Account_First_or_Second_Ip_is_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Marital_status_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Marital_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Opportunity_s_Marital_status</targetReference>
+            </connector>
+            <label>Marital status changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Record_is_new</name>
+        <label>Record is new</label>
+        <locationX>380</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Marital_Status_has_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New_record</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Checks_if_Account_number_is_null</targetReference>
+            </connector>
+            <label>New record</label>
+        </rules>
+    </decisions>
+    <description>16.07 Rut: Remove GET OPP + Update Account update according to Opp are not closed</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FirstIpTXT</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.First_IP_Name__r.FirstName} +&quot; &quot;+ {!$Record.First_IP_Name__r.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>SecondIptxt</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Second_IP_Name__r.FirstName} +&quot; &quot;+ {!$Record.Second_IP_Name__r.LastName}</expression>
+    </formulas>
+    <interviewLabel>Account Create and Update After Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account Create and Update After Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Record_Types</name>
+        <label>Get Record Types</label>
+        <locationX>182</locationX>
+        <locationY>1523</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>HouseHold_Record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Household</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Account_Number</name>
+        <label>Update Account Number</label>
+        <locationX>50</locationX>
+        <locationY>1739</locationY>
+        <inputAssignments>
+            <field>AccountNumber</field>
+            <value>
+                <elementReference>$Record.Sales_Account_Number__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_first_ip_txt</name>
+        <label>Update first ip txt</label>
+        <locationX>402</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>Checks_if_Second_Ip_is_changed</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>First_IP_Name_TXT__c</field>
+            <value>
+                <elementReference>FirstIpTXT</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Opportunity_s_Marital_status</name>
+        <label>Update Opportunity&apos;s Marital status</label>
+        <locationX>402</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Checks_if_Account_First_or_Second_Ip_is_changed</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Marital_Status__c</field>
+            <value>
+                <elementReference>$Record.Marital_Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>sexual_orientation__c</field>
+            <value>
+                <elementReference>$Record.sexual_orientation__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Second_IP_Txt</name>
+        <label>Update Second IP Txt</label>
+        <locationX>402</locationX>
+        <locationY>1139</locationY>
+        <connector>
+            <targetReference>Checks_if_Account_number_is_null</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Second_IP_Name_TXT__c</field>
+            <value>
+                <elementReference>SecondIptxt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Record_is_new</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

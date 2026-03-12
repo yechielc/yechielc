@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Embryo_Created_or_Updated</name>
+        <label>Embryo Created or Updated</label>
+        <locationX>446</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New_Embryo_or_Changed_specific_fields</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>NewEmbryo</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Intended_Parent__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Household__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Did_the_fertilization_date_has_changed__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Lab_Report_Code__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Fertilization__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_New_Embryo_Name</targetReference>
+            </connector>
+            <label>New Embryo or Changed specific fields</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_the_record_new</name>
+        <label>Is the record new</label>
+        <locationX>248</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Embryo_Created_or_Updated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewEmbryo</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_New_Embryo_Name_0</targetReference>
+            </connector>
+            <label>New</label>
+        </rules>
+    </decisions>
+    <description>Neev - 2.9.2024 - Updated the FirstNameClean Formula to take the Intended Parent First Name if the name has no . (Dot) in the name
+Neev - 14.8.2024 - Updated name formula without taking the Salutation
+Neev - 25.4.2023 - Added Decision to check if record is new + Added Embroy Location field update if record is new 
+Add {!$Record.Household__r.Name}
+Neev - 30.4.2023 - Changed the first decision to Update the Embroy location</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FirstNameClean</name>
+        <dataType>String</dataType>
+        <expression>IF(
+
+  CONTAINS({!$Record.Intended_Parent__r.FirstName}, &quot;.&quot;),
+
+  TRIM(MID({!$Record.Intended_Parent__r.FirstName}, FIND(&quot;.&quot;, {!$Record.Intended_Parent__r.FirstName}) + 2, LEN({!$Record.Intended_Parent__r.FirstName}))),
+
+  {!$Record.Intended_Parent__r.FirstName}
+
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Checks if the Embryo if new</description>
+        <name>NewEmbryo</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <description>Connect the Parent, Lab Report Code, Fertilization date and household and insert as the Embryo&apos;s name</description>
+        <name>NewEmbryoName</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!FirstNameClean}, 1) &amp; LEFT({!$Record.Intended_Parent__r.LastName}, 1) &amp; &quot; &quot;&amp; {!$Record.Lab_Report_Code__c} &amp;&quot; &quot;&amp;  CASE(MONTH({!$Record.Fertilization__r.Fertilization_Date__c}),
+1, &quot;Jan&quot;,
+2, &quot;Feb&quot;,
+3, &quot;Mar&quot;, 
+4, &quot;Apr&quot;, 
+5, &quot;May&quot;, 
+6, &quot;Jun&quot;,
+7, &quot;Jul&quot;,
+8, &quot;Aug&quot;,
+9, &quot;Sep&quot;,
+10, &quot;Oct&quot;,
+11, &quot;Nov&quot;,
+12, &quot;Dec&quot;,
+&quot; &quot;) &amp;&quot; &quot;&amp;  Text(Year({!$Record.Fertilization__r.Fertilization_Date__c})) &amp; &quot; &quot;&amp; {!$Record.Household__r.Name}</expression>
+    </formulas>
+    <interviewLabel>Embryo after save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Embryo After Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Updates the name of a new record of Embryo</description>
+        <name>Update_New_Embryo_Name</name>
+        <label>Update New Embryo Name</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>NewEmbryoName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Updates the name of a new record of Embryo</description>
+        <name>Update_New_Embryo_Name_0</name>
+        <label>Update New Embryo Name</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Embryo_Location__c</field>
+            <value>
+                <elementReference>$Record.Fertilization__r.Embryos_Location_C__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>NewEmbryoName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_the_record_new</targetReference>
+        </connector>
+        <object>Embryo__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

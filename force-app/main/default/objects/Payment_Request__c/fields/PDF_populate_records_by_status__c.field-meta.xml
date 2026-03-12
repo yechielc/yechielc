@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PDF_populate_records_by_status__c</fullName>
+    <formula>IF( ISPICKVAL( Payment_Status__c , &quot;Sent for Approval&quot;)  || ISPICKVAL( Payment_Status__c , &quot;Sent request&quot;)|| ISPICKVAL( Payment_Status__c , &quot;paid&quot;)|| ISPICKVAL( Payment_Status__c , &quot;Approved&quot;) , true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>PDF-populate records by status</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COL_Active_cycles_Not_pregnant</fullName>
+    <booleanFilter>2 AND 3 AND (1 OR 4)</booleanFilter>
+    <columns>Account_Number__c</columns>
+    <columns>NAME</columns>
+    <columns>Household__c</columns>
+    <columns>Intended_Parent__c</columns>
+    <columns>Journey__c</columns>
+    <columns>Surrogate_Selection__c</columns>
+    <columns>ET_Date__c</columns>
+    <columns>Sub_Status__c</columns>
+    <columns>On_Hold__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>COL</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <filters>
+        <field>Sub_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Pregnant</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>CELA</value>
+    </filters>
+    <label>COL - Active  cycles (Not pregnant)</label>
+</ListView>

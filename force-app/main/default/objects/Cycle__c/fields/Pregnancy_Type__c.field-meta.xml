@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pregnancy_Type__c</fullName>
+    <label>Pregnancy Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Singleton</fullName>
+                <default>false</default>
+                <label>Singleton</label>
+            </value>
+            <value>
+                <fullName>Twins</fullName>
+                <default>false</default>
+                <label>Twins</label>
+            </value>
+            <value>
+                <fullName>Triplet</fullName>
+                <default>false</default>
+                <label>Triplet</label>
+            </value>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

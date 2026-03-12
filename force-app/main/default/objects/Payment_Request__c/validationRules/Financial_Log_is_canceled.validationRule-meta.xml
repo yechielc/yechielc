@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financial_Log_is_canceled</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+       ISPICKVAL(Financial_Log__r.Status__c, &quot;Canceled&quot;),
+       ISNEW(),
+       Modified_automatically__c = FALSE
+
+      )</errorConditionFormula>
+    <errorMessage>If the Financial Log is canceled, you can&apos;t create new records.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Error_2</name>
+        <label>Error 2</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Please fill the field Second IP Email before converting the lead</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>First_Error</name>
+        <label>First Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Fill the second IP Name and Second IP Email before converting the lead</errorMessage>
+            <fieldSelection>Second_IP_Name__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Need_IP_Email_address</name>
+        <label>Need IP Email address</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_Lead_is_converted</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Second IP name entered, please insert Second IP Email</errorMessage>
+            <fieldSelection>Second_IP_Email__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Need_IP_Full_name</name>
+        <label>Need IP Full name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_Lead_is_converted</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Second IP email entered, please insert Second IP Full name</errorMessage>
+            <fieldSelection>Second_IP_Name__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_if_Lead_is_converted</name>
+        <label>Check if Lead is converted</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Lead is not converted</defaultConnectorLabel>
+        <rules>
+            <name>Lead_is_converted</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IsConverted</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_user_has_second_IP_Passport</targetReference>
+            </connector>
+            <label>Lead is converted</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Second_IP_Email_is_filled</name>
+        <label>Check if Second IP Email is filled</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Second IP Email is filled</defaultConnectorLabel>
+        <rules>
+            <name>Second_IP_Email_is_not_filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Second_IP_Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error_2</targetReference>
+            </connector>
+            <label>Second IP Email is not filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_User_Filled_Second_IP_Name</name>
+        <label>Check if User Filled Second IP Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Second_IP_Email_is_filled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Filled Second IP Name</defaultConnectorLabel>
+        <rules>
+            <name>Second_IP_Name_not_filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Second_IP_Name__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>First_Error</targetReference>
+            </connector>
+            <label>Second IP Name not filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_user_has_second_IP_Passport</name>
+        <label>Check if user has second IP Passport</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No second IP</defaultConnectorLabel>
+        <rules>
+            <name>Has_Second_IP_Passport</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Passport_ID_Second_IP__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_User_Filled_Second_IP_Name</targetReference>
+            </connector>
+            <label>Has Second IP Passport</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_IP_2_name_entered_with_no_email</name>
+        <label>Is IP 2 name entered with no email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Lead_is_converted</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>has_name_and_no_email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Second_IP_Name__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Second_IP_Email__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Need_IP_Email_address</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>has name and no email</label>
+        </rules>
+        <rules>
+            <name>Has_IP_2_email_with_no_name</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Second_IP_Email__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Second_IP_Name__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Need_IP_Full_name</targetReference>
+            </connector>
+            <label>Has IP 2 email with no name</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>New_Lead</name>
+        <label>New Lead?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_IP_2_name_entered_with_no_email</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not a new Lead</defaultConnectorLabel>
+        <rules>
+            <name>Lead_is_new</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNEW</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Lead is new</label>
+        </rules>
+    </decisions>
+    <description>[27/08/2025] [Gidon] - Added If Second IP email is entered, Full name needs to be inserted to
+[18/08/2025] [Gidon] - Added If Second IP name is entered, email needs to be inserted to
+[27/05/2025] [Neev] - A Flow to handle Validation Errors</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>IsNEW</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Lead: Before Create &amp; Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead: Before Create &amp; Update VRs</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>New_Lead</targetReference>
+        </connector>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

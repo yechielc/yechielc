@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>USA_Sperm_Pending_shipment</fullName>
+    <columns>NAME</columns>
+    <columns>Intended_Parent__c</columns>
+    <columns>Journey__c</columns>
+    <columns>Sperm_Collection_Date__c</columns>
+    <columns>Sperm_Collection_Clinic__c</columns>
+    <columns>Other_Location__c</columns>
+    <columns>Status__c</columns>
+    <columns>Current_Sperm_Location__c</columns>
+    <columns>Destination_Clinic__c</columns>
+    <columns>Shipping_Date__c</columns>
+    <columns>Number_of_Vials_Straws__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Journey__c</field>
+        <operation>contains</operation>
+        <value>USA</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Schedule Sperm collection,Sperm Collected,Pending Shipment,Shipment scheduled</value>
+    </filters>
+    <filters>
+        <field>Sperm_Collection_Clinic__c</field>
+        <operation>contains</operation>
+        <value>Assuta Superm</value>
+    </filters>
+    <label>USA- Sperm Pending shipment</label>
+</ListView>

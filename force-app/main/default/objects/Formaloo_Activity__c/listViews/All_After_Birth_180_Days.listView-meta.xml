@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_After_Birth_180_Days</fullName>
+    <columns>NAME</columns>
+    <columns>Contact__c</columns>
+    <columns>Journey__c</columns>
+    <columns>Case_Manager__c</columns>
+    <columns>Birth_Country__c</columns>
+    <columns>Email__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Survey_Type__c</field>
+        <operation>equals</operation>
+        <value>After Birth - 180 Days</value>
+    </filters>
+    <label>All- After Birth - 180 Days</label>
+</ListView>

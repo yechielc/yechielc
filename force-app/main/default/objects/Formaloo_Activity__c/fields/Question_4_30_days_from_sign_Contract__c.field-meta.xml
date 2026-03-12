@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Question_4_30_days_from_sign_Contract__c</fullName>
+    <description>4. How accessible and responsive was your route consultant before the contract was signed?
+4.     עד כמה היה יועץ המסלולים זמין עבורכם עד לחתימה על החוזה?</description>
+    <externalId>false</externalId>
+    <inlineHelpText>4. How accessible and responsive was your route consultant before the contract was signed?
+4.     עד כמה היה יועץ המסלולים זמין עבורכם עד לחתימה על החוזה?</inlineHelpText>
+    <label>Question 4 - 30 days from sign Contract</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

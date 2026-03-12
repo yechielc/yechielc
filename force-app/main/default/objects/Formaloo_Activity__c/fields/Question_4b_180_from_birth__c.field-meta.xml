@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Question_4b_180_from_birth__c</fullName>
+    <description>הרחבה לתשובה 4
+Kindly share the reasons behind your choice:
+אם ענית לא או עדיין אולי – נשמח לדעת מדוע:</description>
+    <externalId>false</externalId>
+    <inlineHelpText>הרחבה לתשובה 4
+Kindly share the reasons behind your choice:
+אם ענית לא או עדיין אולי – נשמח לדעת מדוע:</inlineHelpText>
+    <label>Question 4b - 180 from birth</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

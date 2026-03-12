@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_3rd_Party_Payments</fullName>
+    <columns>Financial_Log__c</columns>
+    <columns>NAME</columns>
+    <columns>Account_Name__c</columns>
+    <columns>Description__c</columns>
+    <columns>Amount_Num__c</columns>
+    <columns>Currency__c</columns>
+    <columns>Rate__c</columns>
+    <columns>Amount__c</columns>
+    <columns>Payment_Plan__c</columns>
+    <columns>Payer__c</columns>
+    <columns>Status__c</columns>
+    <columns>Payment_Date__c</columns>
+    <columns>Include_Payment__c</columns>
+    <columns>Category__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Change_Stage_value_to_Canceled</fullName>
+    <active>false</active>
+    <description>If user changes plan deal to anything else than double guarantee or family plan change the Stage value to canceled.</description>
+    <errorConditionFormula>AND
+(  
+ISPICKVAL( PRIORVALUE( Plan__c ) , &quot;Double Guarantee Donor IVF&quot;) || 
+ISPICKVAL( PRIORVALUE( Plan__c ) , &quot;Double Guarantee Donor IVF-Parallel&quot;) ||
+ISPICKVAL( PRIORVALUE( Plan__c ) , &quot;Double Guarantee Donor IVF-2 Years&quot;) ||
+ISPICKVAL( PRIORVALUE( Plan__c ) , &quot;Family Plan - Parallel&quot;) ||   
+ISPICKVAL( PRIORVALUE( Plan__c ) , &quot;Family Plan - 5 years&quot;) &amp;&amp; 
+ ISCHANGED( Plan__c ) = true
+
+)  &amp;&amp; 
+(NOT ISPICKVAL( Status_process_1__c , &quot;Canceled&quot;)  || 
+NOT ISPICKVAL( Status_process_2__c , &quot;Canceled&quot;))</errorConditionFormula>
+    <errorMessage>You cannot change the plan deal if neither process 1 or process 2 Stages are not &quot;Canceled&quot;</errorMessage>
+</ValidationRule>

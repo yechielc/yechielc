@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>USA_Sperm_Status</fullName>
+    <columns>NAME</columns>
+    <columns>Intended_Parent__c</columns>
+    <columns>Journey__c</columns>
+    <columns>Sperm_Collection_Date__c</columns>
+    <columns>Sperm_Collection_Clinic__c</columns>
+    <columns>Other_Location__c</columns>
+    <columns>Status__c</columns>
+    <columns>Current_Sperm_Location__c</columns>
+    <columns>Destination_Clinic__c</columns>
+    <columns>Shipping_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Journey__c</field>
+        <operation>contains</operation>
+        <value>USA</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>notEqual</operation>
+        <value>Complete,On Hold,Canceled</value>
+    </filters>
+    <label>USA- Sperm Status</label>
+</ListView>

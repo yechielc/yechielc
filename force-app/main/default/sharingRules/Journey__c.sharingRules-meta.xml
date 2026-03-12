@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>AUS</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>AUS</label>
+        <sharedTo>
+            <group>AUS_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Australia</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Brazil</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Brazil</label>
+        <sharedTo>
+            <group>Brazil_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Brazil</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>East_Asia</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>East Asia</label>
+        <sharedTo>
+            <group>East_Asia_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>East Asia</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>India</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>India</label>
+        <sharedTo>
+            <group>India</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>India</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Israel</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Israel</label>
+        <sharedTo>
+            <group>Israel_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Brazil,China,Japan,Nordic - Sweden,Nordic,Israel,North America,Australia</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Japan</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Japan</label>
+        <sharedTo>
+            <group>Japan_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Japan</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Journey_Georgia</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Journey- Georgia</label>
+        <sharedTo>
+            <group>Georgia</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Program_Destination__c</field>
+            <operation>equals</operation>
+            <value>Georgia - GGRC,Georgia - Zhordania</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Journey_Viva_Others</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Journey Viva Others</label>
+        <sharedTo>
+            <group>Viva_Others</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Program_Destination__c</field>
+            <operation>equals</operation>
+            <value>Viva Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>North_US</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>North US</label>
+        <sharedTo>
+            <group>North_US_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>North America</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Account_Organization_Contains_Surrogacy_Plus</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>PM Account Organization Contains Surrogacy Plus</label>
+        <sharedTo>
+            <group>PM_User_SP</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>Account_Organizations__c</field>
+            <operation>contains</operation>
+            <value>Surrogacy Plus</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Account_Organizations__c</field>
+            <operation>equals</operation>
+            <value></value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PM_Account_Organization_Contains_Tammuz</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>PM Account Organization Contains Tammuz</label>
+        <sharedTo>
+            <group>PM_User_Tammuz</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>Account_Organizations__c</field>
+            <operation>contains</operation>
+            <value>Tammuz</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Account_Organizations__c</field>
+            <operation>equals</operation>
+            <value></value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Program_Colombia</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Program_Colombia</label>
+        <sharedTo>
+            <group>Colombia_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Program_Destination__c</field>
+            <operation>equals</operation>
+            <value>Colombia</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>SW_Denemark</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>SW/Denemark</label>
+        <sharedTo>
+            <group>SW_Denemark_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Nordic - Sweden,Nordic</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>USA</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Program destination = USA</description>
+        <label>USA</label>
+        <sharedTo>
+            <group>SP_Finance</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Program_Destination__c</field>
+            <operation>equals</operation>
+            <value>USA- Western fertility,USA</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Western_Europe</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Western Europe</label>
+        <sharedTo>
+            <group>Western_Europe_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Western Europe</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

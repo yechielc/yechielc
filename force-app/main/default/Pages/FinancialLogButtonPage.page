@@ -1,0 +1,390 @@
+<apex:page id="FinancialLogButtonPage" title="Financial Log Page" standardController="Financial_Log__c"
+           extensions="FinancialLogPdfButtonController" showHeader="false" sidebar="false" applyBodyTag="false"
+           docType="html-5.0" cache="false" applyhtmltag="false" renderAs="PDF">
+
+    <head>
+        <style>
+            body {
+                font-family: 'Salesforce Sans';
+                font-size: 14px;
+            }
+            @page {
+                @top-right {
+                   content: element(rightheader);
+                }
+                @top-left {
+                   content: element(header);
+                }
+                @bottom-right {
+                    content: element(footer);
+                }
+                margin-top: 1.2in;
+                margin-bottom: 0.6in;
+            }
+
+
+            div.rightheader {
+                position: running(rightheader);
+
+            }
+
+            div.header {
+                position: running(header);
+            }
+            div.footer {
+                position: running(footer);
+            }
+            div.content {
+                display: block;
+            }
+            .pagenumber:before {
+                content: counter(page);
+            }
+            .pagecount:before {
+                content: counter(pages);
+            }
+            div .rightHeadText{
+                /*font-size: 0.3in;*/
+                font-size: 35px;
+                text-transform: uppercase;
+                font-weight: bold;
+                padding-left: 0.5in;
+
+            }
+            div .leftHeadImg > img{
+                height:0.98in;
+                width: 2.95in;
+
+            }
+            /* @media print
+            {
+                .section{
+                    page-break-inside: avoid;
+                }
+            }*/
+
+            table {
+                border-collapse: collapse;
+                -fs-table-paginate: paginate;
+                border:1px solid #B7DEE8;
+                /* border:1px solid #b3d5d4; */
+                border-spacing: 0;
+                font-family: Arial Unicode MS;
+            }
+            .tableheader {
+                font-weight: bold;
+                background-color: #92CDDC;
+                border: 1px solid #92CDDC;
+                /* background-color: #46a5a5;
+                border: 1px solid #46a5a5; */
+            }
+
+            td, th {
+                text-align: center;
+               /* border: 1px solid #b3d5d4;*/
+                height: 2em;
+                min-width: 3em;
+                max-width:100%;
+            }
+
+            th {
+                 background-color: #B7DEE8;
+                 /* background-color: #b3d5d4; */
+            }
+            .red {
+                color: red;
+            }
+            .black {
+                color: black;
+            }
+            .green {
+                color: #006600;
+            }
+
+
+            table tr, table td{
+                page-break-inside: avoid;
+                border-bottom:1px solid #B7DEE8;
+                /* border-bottom:1px solid #b3d5d4; */
+            }
+            .toBreak{
+                page-break-after: always;
+            }
+            .results{
+                background-color: #B7DEE8;
+                border: 1px solid #B7DEE8;
+                /* background-color: #b3d5d4;
+                border: 1px solid #b3d5d4; */
+                font-weight: bold;
+            }
+            .results td, .results th {
+                height: 2em;
+                min-width: 3em;
+                max-width:100%;
+            }
+
+
+
+        </style>
+    </head>
+    <body>
+    <div class="header">
+
+        <div class="leftHeadImg">
+            <apex:image id="logo1" url="{!$Resource.TammuzLogo}"/>
+
+        </div>
+
+    </div>
+
+    <div class="rightheader">
+
+        <div class="rightHeadText"><span>Financial Log</span></div>
+
+    </div>
+
+    <div class="footer">
+        <div style="position:absolute;text-align:center;bottom:1em;right:2em;">
+            <span class="pagenumber"/>/<span class="pagecount"/>
+            <br/>
+            <span>
+                <apex:outputText value="{0,date,yyyy/MM/dd/ HH:mm}">
+                    <apex:param value="{!dateDocument}"/>
+                </apex:outputText>
+            </span>
+        </div>
+    </div>
+    <div class="content">
+        <br/>
+
+        <div>
+            <table width="100%">
+                <thead>
+                <tr>
+
+                    <th colspan="4" class="tableheader">GENERAL INFORMATION</th>
+
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th rowspan="2" width="150px" style="text-align: right; padding-right: 5px">Intended Parent(s)</th>
+                    <td width="655px" style="text-align: left; padding-left: 5px;">
+                        <!-- <apex:outputField value="{!currentFinancialLog.Household__r.First_IP_Name__c}"/> -->
+                        <apex:outputText value="{!firstIPName}"/>
+                    </td>
+                    <th width="150px" style="text-align: right; padding-right: 5px">Account#</th>
+                    <td width="150px" style="text-align: center;">
+                        <apex:outputField value="{!currentFinancialLog.Account_Number__c}"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 5px;">
+                        <!-- <apex:outputField value="{!currentFinancialLog.Household__r.Second_IP_Name__c}"/> -->
+                        <apex:outputText value="{!secondIPName}"/>
+                    </td>
+                    <th>Account Balance</th>
+                    <td class="{!IF(accountBalance > 0,'green',IF(accountBalance < 0,'red','black'))}">
+                        <apex:outputText value="{0, number, 0.00 USD}">
+                            <apex:param value="{!accountBalance}"/>
+                        </apex:outputText>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:1cm">
+            <table width="100%">
+                <thead>
+                <tr>
+                    <th colspan="7" class="tableheader">ACCOUNT STATEMENTS</th>
+                </tr>
+                <tr>
+                    <th width="10%">#</th>
+                    <th style="text-align: left; padding-left: 5px;">Activity Description</th>
+                    <th >Account</th>
+                    <th >Date</th>
+                    <th >Credit/Debit (USD)</th>
+                    <th >Balance (USD)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <apex:variable value="{!1}" var="i"/>
+                <apex:variable value="{!17}" var="lim"/>
+                <apex:variable value="{!10}" var="limfirst"/>
+
+                <apex:repeat var="accountRow" value="{!accountStatementRows}">
+                    <tr class="{!IF(OR(i==limfirst,MOD((i-limfirst),lim)==0),'toBreak','')}">
+                        <td width="2%" style="text-align: center; ">
+                            <!-- <td width="30px" style="text-align: center; "> -->
+                            <apex:outputText value="{!accountRow.nrRow}"/>
+                        </td>
+                        <td width="26%" style="text-align: left; ">
+                            <!-- <td width="250px" style="text-align: left; "> -->
+                            <apex:outputText value="{!accountRow.nameRecord}"/>
+                        </td>
+                        <td width="18%" style="text-align: center; ">
+                            <!-- <td width="120px" style="text-align: center; "> -->
+                            <apex:outputText value="{!accountRow.bankAccount}"/>
+                        </td>
+                        <td width="14%" style="text-align: center; ">
+                            <!-- <td width="80px" style="text-align: center; "> -->
+                            <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                <apex:param value="{!accountRow.datePayment}"/>
+                            </apex:outputText>
+                        </td>
+                        <td class=""  width="18%" style="text-align: right; padding-right: 5px;">
+                            <!-- <td class="{!IF(accountRow.isPositive == false,'red','green')}"  width="18%" style="text-align: right; padding-right: 5px;"> -->
+                           
+                            <apex:outputText rendered="{!AND(accountRow.isPositive == false,accountRow.amountToDisplayUSD != 0) }"
+                                    value="{0, number,  0.00 }">
+                                <apex:param value="{!accountRow.amountToDisplayUSD}"/>
+                            </apex:outputText>
+                            <apex:outputText rendered="{!accountRow.isPositive == true}" value="{0, number, 0.00 }">
+                                <apex:param value="{!accountRow.amountToDisplayUSD}"/>
+                            </apex:outputText>
+
+                        </td>
+                        <td class=""  width="22%" style="text-align: right;  padding-right: 5px;">
+                            <!-- <td class="{!IF(accountRow.balance < 0 ,'red',IF(accountRow.balance > 0 ,'green','black'))}"  width="22%" style="text-align: right;  padding-right: 5px;"></td> -->
+        
+                            <apex:outputText value="{0, number, 0.00 }">
+                                <apex:param value="{!accountRow.balance}"/>
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <apex:variable value="{!i+1}" var="i"/>
+                </apex:repeat>
+                </tbody>
+
+            </table>
+            <div>
+                <table class="results" width="100%">
+                    <thead>
+                    <tr>
+                        <th width="65%" style="text-align: right;">
+                            <apex:outputText value="Program Charges to Date:"/>
+                        </th>
+                        <td colspan="1" class="red" style="text-align: right;">
+                            <!--class="{!IF(programChargesSum < 0 ,'red',IF(programChargesSum > 0 ,'green','black'))}">-->
+                            <apex:outputText value="{0, number,  0.00 USD}">
+                                <apex:param value="{!programChargesSum}"/>
+                            </apex:outputText>
+                        </td>
+                        <td></td>
+                    </tr>
+                    <!-- <tr>
+                        <th width="65%" style="text-align: right;">
+                            <apex:outputText value="Bank Fees:"/>
+                        </th>
+                        <td colspan="1" class="{!IF(bankFeesSum < 0 ,'red',IF(bankFeesSum > 0 ,'green','black'))}" style="text-align: right;">
+                            <apex:outputText value="{0, number, 0.00 USD}">
+                                <apex:param value="{!bankFeesSum}"/>
+                            </apex:outputText>
+                        </td>
+                        <td>
+                        </td>
+                    </tr> -->
+                    <tr>
+                        <th width="65%" style="text-align: right;">
+                            <apex:outputText value="Paid:"/>
+                        </th>
+                        <td colspan="1" class="{!IF(paidSum < 0 ,'red',IF(paidSum > 0 ,'green','black'))}" style="text-align: right;">
+                            <apex:outputText value="{0, number, 0.00 USD}">
+                                <apex:param value="{!paidSum}"/>
+                            </apex:outputText>
+                        </td>
+                        <td>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th width="65%" style="text-align: right;">
+                            <apex:outputText value="Current Balance:"/>
+                        </th>
+                        <td colspan="1" class="{!IF(totalCurrentBalance < 0 ,'red',IF(totalCurrentBalance > 0 ,'green','black'))}" style="text-align: right;">
+                            <apex:outputText value="{0, number, 0.00 USD}">
+                                <apex:param value="{!totalCurrentBalance}"/>
+                            </apex:outputText>
+                        </td>
+                        <td>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th width="65%" style="text-align: right;">
+                            <apex:outputText value="Estimated Future Payment Requests:"/>
+                        </th>
+                        <td style="text-align: right;">
+                            <div class="black">
+                                 <apex:outputText value="{0,number, 0.00 USD}">
+                                     <apex:param value="{!estimatedFutureBalance}"/>
+                                 </apex:outputText>
+                            </div>
+                        </td>
+
+                    </tr>
+                    </thead>
+                </table>
+            </div>
+            <!--  <div class="toBreak"></div>-->
+        </div>
+
+        <div style="margin-top:1cm" class="section">
+            <table width="100%">
+                <thead>
+                <tr>
+                    <th colspan="7" class="tableheader">PROGRAM PAYMENT SCHEDULE</th>
+                </tr>
+                <tr>
+                    <th width="60px" style="text-align: center;">#</th>
+                    <th width="895px" style="text-align: left; padding-left: 5px;">Activity Description</th>
+                    <th width="150px" style="text-align: center;">Amount (USD)</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <apex:repeat var="programRow" value="{!programRows}">
+                    <tr>
+                        <td>
+                            <apex:outputText value="{!programRow.nrRow}"/>
+                        </td>
+                        <td style="text-align: left;">
+                            <apex:outputText value="{!programRow.nameRecord}"/>
+                        </td>
+                        <td style="text-align: right; padding-right: 10px;">
+                            <apex:outputText rendered="{!OR(programRow.isPositive == true,programRow.amountToDisplayUSD == 0)}"
+                                    value="{0, number, 0.00 }">
+                                <apex:param value="{!programRow.amountToDisplayUSD}"/>
+                            </apex:outputText>
+                            <!-- <apex:outputText
+                                     rendered="{!AND(programRow.isPositive == false,programRow.amountToDisplayUSD != 0,programRow.isDiscount == true) }"
+                                     value="{0, number, - 0.00 $}">
+                                 <apex:param value="{!programRow.amountToDisplayUSD}"/>
+                             </apex:outputText>-->
+                        </td>
+                    </tr>
+                </apex:repeat>
+                </tbody>
+            </table>
+            <div>
+                <table class="results" width="100%">
+                    <thead>
+                    <tr>
+                        <th width="65%" style="text-align: right;">
+                            <apex:outputText value="Total Program Cost:"/>
+                        </th>
+                        <td colspan="1"
+                            class="{!IF(AND(NOT(ISBLANK(totalProgramCost)),totalProgramCost<0),'red','')}">
+                            <apex:outputText value="{0, number, 0.00 USD}">
+                                <apex:param value="{!totalProgramCost}"/>
+                            </apex:outputText>
+                        </td>
+                        <td></td>
+                    </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+    </body>
+</apex:page>

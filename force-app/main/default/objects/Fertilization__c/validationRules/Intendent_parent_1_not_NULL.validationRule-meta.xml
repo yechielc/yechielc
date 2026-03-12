@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Intendent_parent_1_not_NULL</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Intendent_Parent_1__c)</errorConditionFormula>
+    <errorDisplayField>Intendent_Parent_1__c</errorDisplayField>
+    <errorMessage>Intended parent 1 must be filled.</errorMessage>
+</ValidationRule>

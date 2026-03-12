@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Journey_Process1Surrogate__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( Journey__r.Surrogate_Selection_Process1__c = Id , &quot;Process 1&quot;, &quot; &quot;)
+
++ &quot; &quot; +
+
+IF( Journey__r.Surrogate_Selection_Process2__c = Id , &quot;Process 2&quot;, &quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Journey Process</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

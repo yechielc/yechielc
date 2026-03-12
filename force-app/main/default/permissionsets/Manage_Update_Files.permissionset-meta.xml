@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission to edit fiels that you are not the owner</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Manage &amp; Update Files</label>
+    <license>Salesforce</license>
+</PermissionSet>

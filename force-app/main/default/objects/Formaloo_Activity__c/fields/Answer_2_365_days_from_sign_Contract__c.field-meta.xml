@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Answer_2_365_days_from_sign_Contract__c</fullName>
+    <description>2. To what extent have your expectations matched the reality of the process?
+2. עד כמה הציפיות שלך תאמו את המציאות של התהליך?</description>
+    <inlineHelpText>2. To what extent have your expectations matched the reality of the process?
+2. עד כמה הציפיות שלך תאמו את המציאות של התהליך?</inlineHelpText>
+    <label>Answer 2 - 365 days from sign Contract</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Everything was as explained</fullName>
+                <default>false</default>
+                <label>Everything was as explained</label>
+            </value>
+            <value>
+                <fullName>Some aspects were different</fullName>
+                <default>false</default>
+                <label>Some aspects were different</label>
+            </value>
+            <value>
+                <fullName>There were significant differences</fullName>
+                <default>false</default>
+                <label>There were significant differences</label>
+            </value>
+            <value>
+                <fullName>הכול היה כפי שהוסבר מראש</fullName>
+                <default>false</default>
+                <label>הכול היה כפי שהוסבר מראש</label>
+            </value>
+            <value>
+                <fullName>חלק מהדברים היו שונים</fullName>
+                <default>false</default>
+                <label>חלק מהדברים היו שונים</label>
+            </value>
+            <value>
+                <fullName>היו הבדלים משמעותיים</fullName>
+                <default>false</default>
+                <label>היו הבדלים משמעותיים</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

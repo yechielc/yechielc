@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Include_Expenses_Formula__c</fullName>
+    <formula>NOT(CONTAINS(Name , &apos;NON-INCLUDED EXPENSES&apos;) ||   ISPICKVAL(Account__c, &apos;SP 1650&apos;)  )
+
+
+/*NOT(CONTAINS(Name , &apos;NON-INCLUDED EXPENSES&apos;))*/</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Include Expenses</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

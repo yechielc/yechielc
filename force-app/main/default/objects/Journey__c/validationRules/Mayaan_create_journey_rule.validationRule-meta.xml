@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mayaan_create_journey_rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>and( 
+$User.Username = &quot;maayan.silbiger@tammuz.com&quot; ,  
+NOT(ISPICKVAL(Program_Destination__c, &quot;Colombia&quot;)), NOT(ISPICKVAL(Program_Destination__c, &quot;Georgia - Chachava&quot;)), NOT(ISPICKVAL(Program_Destination__c, &quot;Georgia - GGRC&quot;)), NOT(ISPICKVAL(Program_Destination__c, &quot;Georgia - Zhordania&quot;)), 
+NOT(ISPICKVAL(Program_Destination__c, &quot;Viva Others&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Program_Destination__c</errorDisplayField>
+    <errorMessage>You are allowed to create journeys only for Colombia, Georgia - Chachava, Georgia - GGRC, Georgia - Zhordania, and Viva Others</errorMessage>
+</ValidationRule>

@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>assign_sub_status_ET</name>
+        <label>assign sub status = ET</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sub_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>ET</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Sub_status_changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Sub_Status_On_Hold</name>
+        <label>Assign Sub Status On Hold</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Sub_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>On Hold</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_if_to_Enforce_values_on_Sub_Status</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Remove_ET_Date</name>
+        <label>Remove ET Date</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ET_Date__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Uncheck_the_box_On_Hold</name>
+        <label>Uncheck the box On Hold</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.On_Hold__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Status_inactive_and_sub_status_changed_to_active</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_cycle_status_to_active</name>
+        <label>Update cycle status to active</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_if_ET_Date_is_Blank</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <name>Embryo2_has_been_used_already</name>
+        <label>Embryo2 has been used already</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>&apos;{!$Record.Embryo2__r.Name}&apos; has been used already</errorMessage>
+            <fieldSelection>Embryo2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Embryo_has_been_used_already</name>
+        <label>Embryo has been used already</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>&apos;{!$Record.Embryo__r.Name}&apos; has been used already</errorMessage>
+            <fieldSelection>Embryo__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>ET_Date_must_be_filled</name>
+        <label>ET Date must be filled</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>When Sub Status is ET Date / Negative Beta / Pregnant / Miss-C/ Birth you must fill ET Date</errorMessage>
+            <fieldSelection>ET_Date__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Same_Embryo_Error_Message</name>
+        <label>Same Embryo Error Message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Embryo and Embryo 2 can&apos;t have the same record</errorMessage>
+            <fieldSelection>Embryo2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+        <customErrorMessages>
+            <errorMessage>Embryo and Embryo 2 can&apos;t have the same record</errorMessage>
+            <fieldSelection>Embryo__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_if_both_Embryos_are_the_same</name>
+        <label>Check if both Embryos are the same</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Embryo_is_changed_and_has_a_cycle</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True_Both_Embryo_the_same</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Embryo__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Embryo2__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Embryo2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Same_Embryo_Error_Message</targetReference>
+            </connector>
+            <label>True - Both Embryo the same</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Embryo2_is_changed_and_has_a_cycle</name>
+        <label>Check if Embryo2 is changed and has a cycle</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True_Embryo2_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Embryo2__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Embryo2__r.Cycle__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Embryo2_has_been_used_already</targetReference>
+            </connector>
+            <label>True Embryo2 changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Embryo_is_changed_and_has_a_cycle</name>
+        <label>Check if Embryo is changed and has a cycle</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Embryo2_is_changed_and_has_a_cycle</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True_Embryo_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Embryo__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Embryo__r.Cycle__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Embryo_has_been_used_already</targetReference>
+            </connector>
+            <label>True Embryo changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_ET_Date_is_Blank</name>
+        <label>Check if ET Date is Blank</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>On_Hold_Checkbox_is_True</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>ET Date is not blank</defaultConnectorLabel>
+        <rules>
+            <name>ET_Date_is_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ET_Date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>On_Hold_Checkbox_Changed_to_True</targetReference>
+            </connector>
+            <label>ET Date is Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_If_ET_Date_is_changed_from_blank</name>
+        <label>Check If ET Date is changed from blank</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Sub_status_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>ET Date Empty</defaultConnectorLabel>
+        <rules>
+            <name>ET_Date_updated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ET_Date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.ET_Date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>ET</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>assign_sub_status_ET</targetReference>
+            </connector>
+            <label>ET Date updated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>When Sub Status is:
+ET, Pregnant, Negative Beta, Mis-C, Birth
+Enforce the user to fill ET Date</description>
+        <name>Check_if_to_Enforce_values_on_Sub_Status</name>
+        <label>Check if to Enforce values on Sub Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_both_Embryos_are_the_same</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>ET Date is filled</defaultConnectorLabel>
+        <rules>
+            <name>Require_to_fill_ET_Date</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ET</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Negative Beta</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pregnant</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Mis-C/Abortion</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birth</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ET_Date_must_be_filled</targetReference>
+            </connector>
+            <label>Require to fill ET Date</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>On_Hold_Checkbox_Changed_to_True</name>
+        <label>On Hold Checkbox Changed to True?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_to_Enforce_values_on_Sub_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>On Hold is False</defaultConnectorLabel>
+        <rules>
+            <name>On_Hold_is_True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.On_Hold__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>On Hold</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Sub_Status_On_Hold</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>On Hold is True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>On_Hold_Checkbox_is_True</name>
+        <label>On Hold Checkbox is True?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_both_Embryos_are_the_same</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>On Hold is False</defaultConnectorLabel>
+        <rules>
+            <name>On_Hold_is_Checked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.On_Hold__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Remove_ET_Date</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>On Hold is Checked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Status_inactive_and_sub_status_changed_to_active</name>
+        <label>Status inactive and sub-status changed to active</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_ET_Date_is_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>sub_status_not_Birth_miss_c</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Mis-C/Abortion</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Birth</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Inactive</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Negative Beta</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Update_cycle_status_to_active</targetReference>
+            </connector>
+            <label>sub status not Birth/miss-c</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Sub_status_changed</name>
+        <label>Sub-status changed?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_ET_Date_is_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>yes_Sub_status_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Sub_Status_On_Hold</targetReference>
+            </connector>
+            <label>yes - Sub status changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Sub_status_changed_from_On_Hold</name>
+        <label>Sub status changed from On Hold</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Status_inactive_and_sub_status_changed_to_active</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Changed_from_On_Hold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>On Hold</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Uncheck_the_box_On_Hold</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Changed from On Hold</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Sub_Status_On_Hold</name>
+        <label>Sub Status = On Hold</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Sub_status_changed_from_On_Hold</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Sub status not changed to on hold</defaultConnectorLabel>
+        <rules>
+            <name>Changed_to_On_Hold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>On Hold</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_On_Hold_true</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Changed to On Hold</label>
+        </rules>
+    </decisions>
+    <description>[Gidon] [04/01/2026] - Added If substatus changed from birth or mis/c or Canceled or Negative Beta to different sub-status --&gt;update status to active</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Cycle Create &amp; Update Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Cycle Create &amp; Update Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_On_Hold_true</name>
+        <label>Update On Hold = true</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Sub_status_changed_from_On_Hold</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>On_Hold__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_If_ET_Date_is_changed_from_blank</targetReference>
+        </connector>
+        <object>Cycle__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

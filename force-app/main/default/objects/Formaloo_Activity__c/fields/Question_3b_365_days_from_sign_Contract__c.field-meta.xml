@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Question_3b_365_days_from_sign_Contract__c</fullName>
+    <description>b. The clarity and helpfulness of communication
+ב - בהירות וסיוע בתקשורת</description>
+    <externalId>false</externalId>
+    <inlineHelpText>b. The clarity and helpfulness of communication
+ב - בהירות וסיוע בתקשורת</inlineHelpText>
+    <label>Question 3b- 365 days from sign Contract</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

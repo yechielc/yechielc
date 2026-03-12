@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WFI</fullName>
+    <booleanFilter>1 AND 7 AND (2 OR 3 OR 4 OR 5 OR 6)</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Household__c</columns>
+    <columns>First_IP_Name__c</columns>
+    <columns>Second_IP_Name__c</columns>
+    <columns>Status_Selection__c</columns>
+    <columns>IP_Egg_Donor_Match__c</columns>
+    <columns>IP_s_Genetic_Result_Received__c</columns>
+    <columns>Egg_Donation_Agreement_Signed__c</columns>
+    <columns>Owner__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status_Selection__c</field>
+        <operation>contains</operation>
+        <value>Match,No Match,Stimulation,Egg Retrivial,Fertilization</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>WFI</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>CCRH</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>FM</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>LAS</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>EDS</value>
+    </filters>
+    <filters>
+        <field>Journey__c</field>
+        <operation>contains</operation>
+        <value>USA</value>
+    </filters>
+    <label>USA - Selection donor status</label>
+    <sharedTo></sharedTo>
+</ListView>

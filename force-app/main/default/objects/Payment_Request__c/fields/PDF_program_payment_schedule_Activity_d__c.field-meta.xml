@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PDF_program_payment_schedule_Activity_d__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ISPICKVAL( Financial_Log__r.Journey__r.Program_Destination__c , &quot;USA&quot;)  || ISPICKVAL( Financial_Log__r.Journey__r.Program_Destination__c , &quot;USA&quot;) ,  Name +&quot; &quot;+  TEXT( Account__c ),  Name )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>PDF-program payment schedule- Activity d</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

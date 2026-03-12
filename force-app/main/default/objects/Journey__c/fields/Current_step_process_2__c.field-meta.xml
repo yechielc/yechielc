@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_step_process_2__c</fullName>
+    <label>Process 2 - Current step</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>Status_process_2__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Ambassadors of Tammuz</fullName>
+                <default>false</default>
+                <label>Ambassadors of Tammuz</label>
+            </value>
+            <value>
+                <fullName>Awaiting Donor Approval</fullName>
+                <default>false</default>
+                <label>Awaiting Donor Approval</label>
+            </value>
+            <value>
+                <fullName>Birth</fullName>
+                <default>false</default>
+                <label>Birth</label>
+            </value>
+            <value>
+                <fullName>Clinic First Visit - arrangements</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Clinic First Visit - arrangements</label>
+            </value>
+            <value>
+                <fullName>Consent To The Client</fullName>
+                <default>false</default>
+                <label>Consent To The Client</label>
+            </value>
+            <value>
+                <fullName>Conversation with Physician (US)</fullName>
+                <default>false</default>
+                <label>Conversation with Physician (US)</label>
+            </value>
+            <value>
+                <fullName>Creation of Embryos</fullName>
+                <default>false</default>
+                <label>Creation of Embryos</label>
+            </value>
+            <value>
+                <fullName>Cycle Preparation</fullName>
+                <default>false</default>
+                <label>Cycle Preparation</label>
+            </value>
+            <value>
+                <fullName>Document Clearance</fullName>
+                <default>false</default>
+                <label>Document Clearance</label>
+            </value>
+            <value>
+                <fullName>Donor Approved</fullName>
+                <default>false</default>
+                <label>Donor Approved</label>
+            </value>
+            <value>
+                <fullName>Donor Selection</fullName>
+                <default>false</default>
+                <label>Donor Selection</label>
+            </value>
+            <value>
+                <fullName>Embryo Shipment</fullName>
+                <default>false</default>
+                <label>Embryo Shipment</label>
+            </value>
+            <value>
+                <fullName>Exit Process</fullName>
+                <default>false</default>
+                <label>Exit Process</label>
+            </value>
+            <value>
+                <fullName>First Visit - arrangements</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>First Visit - arrangements</label>
+            </value>
+            <value>
+                <fullName>IP Back Home</fullName>
+                <default>false</default>
+                <label>IP Back Home</label>
+            </value>
+            <value>
+                <fullName>IPs arrived at destination</fullName>
+                <default>false</default>
+                <label>IPs arrived at destination</label>
+            </value>
+            <value>
+                <fullName>IPs Farewell Conversation Completed</fullName>
+                <default>false</default>
+                <label>IPs Farewell Conversation Completed</label>
+            </value>
+            <value>
+                <fullName>Journey Completed</fullName>
+                <default>false</default>
+                <label>Journey Completed</label>
+            </value>
+            <value>
+                <fullName>Monitoring</fullName>
+                <default>false</default>
+                <label>Monitoring</label>
+            </value>
+            <value>
+                <fullName>OB</fullName>
+                <default>false</default>
+                <label>OB</label>
+            </value>
+            <value>
+                <fullName>Received Forms Signed by the IP</fullName>
+                <default>false</default>
+                <label>Received Forms Signed by the IP</label>
+            </value>
+            <value>
+                <fullName>Received Options From the IP</fullName>
+                <default>false</default>
+                <label>Received Options From the IP</label>
+            </value>
+            <value>
+                <fullName>Sending Medical Forms</fullName>
+                <default>false</default>
+                <label>Sending Medical Forms</label>
+            </value>
+            <value>
+                <fullName>Sm Match</fullName>
+                <default>false</default>
+                <label>Sm Match</label>
+            </value>
+            <value>
+                <fullName>Surrogate Selection</fullName>
+                <default>false</default>
+                <label>Surrogate Selection</label>
+            </value>
+            <value>
+                <fullName>Waiting For Donors Options From IP</fullName>
+                <default>false</default>
+                <label>Waiting For Donors Options From IP</label>
+            </value>
+            <value>
+                <fullName>Waiting for surrogate</fullName>
+                <default>false</default>
+                <label>Waiting for surrogate</label>
+            </value>
+            <value>
+                <fullName>Waiting list</fullName>
+                <default>false</default>
+                <label>Waiting list</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Consent To The Client</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Conversation with Physician (US)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Creation of Embryos</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Cycle Preparation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Document Clearance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Donor Selection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Embryo Shipment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Received Forms Signed by the IP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Sending Medical Forms</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Sm Match</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Surrogate Selection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Waiting for surrogate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-pregnancy</controllingFieldValue>
+            <valueName>Waiting list</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Active pregnancy</controllingFieldValue>
+            <controllingFieldValue>Post pregnanacy</controllingFieldValue>
+            <valueName>IPs arrived at destination</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Active pregnancy</controllingFieldValue>
+            <valueName>Monitoring</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Active pregnancy</controllingFieldValue>
+            <valueName>OB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Post pregnanacy</controllingFieldValue>
+            <valueName>Ambassadors of Tammuz</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Post pregnanacy</controllingFieldValue>
+            <valueName>Exit Process</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Post pregnanacy</controllingFieldValue>
+            <valueName>IP Back Home</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Post pregnanacy</controllingFieldValue>
+            <valueName>IPs Farewell Conversation Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Post pregnanacy</controllingFieldValue>
+            <valueName>Journey Completed</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

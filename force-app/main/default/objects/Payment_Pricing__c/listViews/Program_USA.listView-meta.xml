@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program_USA</fullName>
+    <columns>Current_Counter__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Plan__c</columns>
+    <columns>Program_destination__c</columns>
+    <columns>Territory__c</columns>
+    <columns>Amount__c</columns>
+    <columns>Currency__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Program_destination__c</field>
+        <operation>equals</operation>
+        <value>USA</value>
+    </filters>
+    <filters>
+        <field>Territory__c</field>
+        <operation>equals</operation>
+        <value>Brazil</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>Transfer</value>
+    </filters>
+    <label>Program - USA</label>
+</ListView>

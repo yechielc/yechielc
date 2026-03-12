@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Answer_5_180_from_birth__c</fullName>
+    <description>5. What helped or made the process easier for you?
+5.     מה עזר או הקל עליך במהלך התהליך?</description>
+    <inlineHelpText>5. What helped or made the process easier for you?
+5.     מה עזר או הקל עליך במהלך התהליך?</inlineHelpText>
+    <label>Answer 5 - 180 from birth</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

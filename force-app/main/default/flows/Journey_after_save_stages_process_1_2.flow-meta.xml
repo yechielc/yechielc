@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_JourneyId</name>
+        <label>Assign JourneyId</label>
+        <locationX>941</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>Journey_var.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_the_Journey_New</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Process_1_to_Canceled</name>
+        <label>Assign Process 1 to Canceled</label>
+        <locationX>1370</locationX>
+        <locationY>1763</locationY>
+        <assignmentItems>
+            <assignToReference>Journey_var.Status_process_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Journey_Processes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Process_1_and_2_to_Canceled</name>
+        <label>Update Process 1 and 2 to Canceled</label>
+        <locationX>1106</locationX>
+        <locationY>1763</locationY>
+        <assignmentItems>
+            <assignToReference>Journey_var.Status_process_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Journey_var.Status_process_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Journey_Processes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Process_1_and_2_to_new</name>
+        <label>Update Process 1 and 2 to new</label>
+        <locationX>578</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status_process_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Journey_var.Status_process_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Journey_Processes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Process_1_and_2_to_old_values</name>
+        <label>Update Process 1 and 2 to old values</label>
+        <locationX>50</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status_process_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Journey_Stage_OLD__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Journey_var.Status_process_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Journey_Stage_OLD__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Journey_Processes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Process_1_to_new</name>
+        <label>Update Process 1 to new</label>
+        <locationX>842</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status_process_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Journey_Processes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Process_1_to_old_value</name>
+        <label>Update Process 1 to old value</label>
+        <locationX>314</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status_process_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Journey_Stage_OLD__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Journey_Processes</targetReference>
+        </connector>
+    </assignments>
+    <collectionProcessors>
+        <name>Filter_Cycles</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter Cycles</label>
+        <locationX>1150</locationX>
+        <locationY>863</locationY>
+        <assignNextValueToReference>currentItem_Filter_Cycles</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_all_Cycles</collectionReference>
+        <conditionLogic>(1 AND 3) OR (2 AND 3)</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Cycles.Process__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>Process 1</stringValue>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Cycles.Process__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>Process 2</stringValue>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Filter_Cycles.Sub_Status__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>Birth</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Error_process</targetReference>
+        </connector>
+    </collectionProcessors>
+    <customErrors>
+        <name>Error_process</name>
+        <label>Error process</label>
+        <locationX>1150</locationX>
+        <locationY>971</locationY>
+        <connector>
+            <targetReference>Destination_is_changed</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Cycle for this process is already birth. You can&apos;t change the program destination</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Contract_Cancelation_Date_is_Updated</name>
+        <label>Contract Cancelation Date is Updated</label>
+        <locationX>1436</locationX>
+        <locationY>1547</locationY>
+        <defaultConnector>
+            <targetReference>Update_Journey_Processes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cancelation is not empty</defaultConnectorLabel>
+        <rules>
+            <name>Cancelation_Date_is_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contract_Cancelation_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Which_Plan_Deal</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Cancelation Date is empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Cycle_s_Status_Birth</name>
+        <label>Cycle&apos;s Status = Birth?</label>
+        <locationX>1282</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Destination_is_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_all_Cycles</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Filter_Cycles</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Destination_is_changed</name>
+        <label>Destination is changed</label>
+        <locationX>1436</locationX>
+        <locationY>1247</locationY>
+        <defaultConnector>
+            <targetReference>Contract_Cancelation_Date_is_Updated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program has not changed</defaultConnectorLabel>
+        <rules>
+            <name>Program_has_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_All_Cycles</targetReference>
+            </connector>
+            <label>Program has Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Does_Journey_Stage_Old_has_value</name>
+        <label>Does Journey Stage Old has value</label>
+        <locationX>446</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Plan_Deal_Is_Double_or_Family_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No old value</defaultConnectorLabel>
+        <rules>
+            <name>Old_value</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Journey_Stage_OLD__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Deal_Is_Double_or_Family</targetReference>
+            </connector>
+            <label>Old value</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_the_Journey_New</name>
+        <label>Is the Journey New?</label>
+        <locationX>941</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Process_1_Program_Destination_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not New Journey</defaultConnectorLabel>
+        <rules>
+            <name>New_Journey</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Does_Journey_Stage_Old_has_value</targetReference>
+            </connector>
+            <label>New Journey</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Plan_Deal_Is_Double_or_Family</name>
+        <label>Plan Deal Is Double or Family</label>
+        <locationX>182</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Update_Process_1_to_old_value</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Double_or_Family</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Double Guarantee Donor IVF Plan</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Double Guarantee Donor IVF-Parallel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Double Guarantee Donor IVF-2 Years</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Family Plan - Parallel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Family Plan - 5 years</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Process_1_and_2_to_old_values</targetReference>
+            </connector>
+            <label>Double or Family</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Plan_Deal_Is_Double_or_Family_1</name>
+        <label>Plan Deal Is Double or Family</label>
+        <locationX>710</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Update_Process_1_to_new</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Double_or_Family_1</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Double Guarantee Donor IVF Plan</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Double Guarantee Donor IVF-Parallel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Double Guarantee Donor IVF-2 Years</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Family Plan - Parallel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Family Plan - 5 years</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Process_1_and_2_to_new</targetReference>
+            </connector>
+            <label>Double or Family</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Process_1_Program_Destination_changed</name>
+        <label>Process 1 Program/Destination changed</label>
+        <locationX>1436</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Destination_is_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Process 1 Program didn&apos;t change</defaultConnectorLabel>
+        <rules>
+            <name>Process_1_Program_Changed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Process_1_Program_Destination__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Process_2_Program_Destination__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cycle_s_Status_Birth</targetReference>
+            </connector>
+            <label>Process 1 Program Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Which_Plan_Deal</name>
+        <label>Which Plan Deal</label>
+        <locationX>1238</locationX>
+        <locationY>1655</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Process_1_to_Canceled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>single</defaultConnectorLabel>
+        <rules>
+            <name>Double</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PlanDealFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Process_1_and_2_to_Canceled</targetReference>
+            </connector>
+            <label>Double</label>
+        </rules>
+    </decisions>
+    <description>Yaniv- 10.06.2025: Create a new decision for checking if the get cycle is active
+[18.02.2025] [Neev] - 
+1. Modified the flow. 
+2. Revamped the whole flow to be cleaner
+3. Added the new decision and adjustment for the flow to update process 1 / 2 to canceled [Issue Number 000020172]]
+
+Neev - 23.10.2023 - Added a check on the process 1 and 2 if cycle sub status is birth to create error message</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>PlanDealFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    CONTAINS(TEXT({!$Record.Plan__c}), &quot;Family Plan&quot;),
+    CONTAINS(TEXT({!$Record.Plan__c}), &quot;Double Guarantee&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Process1AndProcess2ValueStatus</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!$Record.Status_process_1__c}) + &apos;;&apos; +  TEXT({!$Record.Status_process_2__c})</expression>
+    </formulas>
+    <interviewLabel>Journey: after save - stages: process 1/2 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Journey: after save - stages: process 1/2</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_all_Cycles</name>
+        <label>Get all Cycles</label>
+        <locationX>941</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_JourneyId</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Journey__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Cycle__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_All_Cycles</name>
+        <label>Update All Cycles</label>
+        <locationX>1304</locationX>
+        <locationY>1355</locationY>
+        <connector>
+            <targetReference>Contract_Cancelation_Date_is_Updated</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Country_Picklist__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>$Record.Program_Destination__c</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Country_Picklist__c</field>
+            <value>
+                <elementReference>$Record.Program_Destination__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Cycle__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Journey_Processes</name>
+        <label>Update Journey Processes</label>
+        <locationX>941</locationX>
+        <locationY>2123</locationY>
+        <inputReference>Journey_var</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>815</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_all_Cycles</targetReference>
+        </connector>
+        <object>Journey__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>currentItem_Filter_Cycles</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Cycle__c</objectType>
+    </variables>
+    <variables>
+        <name>Cycle_Program_Destination</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>Cycles_Coll</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Cycle__c</objectType>
+    </variables>
+    <variables>
+        <name>Journey_var</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Journey__c</objectType>
+    </variables>
+</Flow>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PGS_Result__c</fullName>
+    <label>PGS Result</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Normal</fullName>
+                <default>false</default>
+                <label>Normal</label>
+            </value>
+            <value>
+                <fullName>Abnormal</fullName>
+                <default>false</default>
+                <label>Abnormal</label>
+            </value>
+            <value>
+                <fullName>Mosaic</fullName>
+                <default>false</default>
+                <label>Mosaic</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Incoclusive</fullName>
+                <default>false</default>
+                <label>Inconclusive</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

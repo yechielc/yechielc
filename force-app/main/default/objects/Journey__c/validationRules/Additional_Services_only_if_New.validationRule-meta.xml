@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_Services_only_if_New</fullName>
+    <active>false</active>
+    <description>You can fill the field Additional Services only on Creation</description>
+    <errorConditionFormula>ISNEW() = false 
+ &amp;&amp;
+(ISCHANGED( Additional_Services__c) = true)</errorConditionFormula>
+    <errorDisplayField>Additional_Services__c</errorDisplayField>
+    <errorMessage>Additional Services can be filled only on Creation.</errorMessage>
+</ValidationRule>

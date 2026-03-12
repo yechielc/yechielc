@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plan_deal_and_Status</fullName>
+    <active>false</active>
+    <description>Prevents users from changing process 1 and process 2 Stages to canceled if the Plan Deal is not Double guarantee or family plan</description>
+    <errorConditionFormula>ISCHANGED( Plan__c ) = true  &amp;&amp; 
+(
+(PRIORVALUE( Plan__c ) = &quot;Double Guarantee Donor IVF&quot;) || 
+(PRIORVALUE( Plan__c ) = &quot;Double Guarantee Donor IVF-Parallel&quot;) ||
+(PRIORVALUE( Plan__c ) = &quot;Double Guarantee Donor IVF-2 Years&quot;) ||
+(PRIORVALUE( Plan__c ) = &quot;Family Plan - Parallel&quot;) ||
+(PRIORVALUE( Plan__c ) = &quot;Family Plan - 5 years&quot;)
+)
+&amp;&amp; 
+(
+(ISPICKVAL( Status_process_1__c , &quot;Canceled&quot;))  || 
+(ISPICKVAL( Status_process_2__c , &quot;Canceled&quot;))
+)</errorConditionFormula>
+    <errorMessage>You cannot change Plan deal from Double guaranteed or Family Plan if the status is Canceled</errorMessage>
+</ValidationRule>

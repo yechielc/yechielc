@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Clinic_First_Visit_Shipment_Date__c</fullName>
+    <formula>IF(
+AND(NOT(ISBLANK( Clinic_First_Visit__c )),(Clinic_First_Visit__c -14)&lt;=TODAY()), true,
+IF(
+AND(NOT(ISBLANK(  Shipmant_Date__c )),(Shipmant_Date__c -14)&lt;=TODAY()), true, false
+)
+
+
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Clinic First Visit \ Shipment Date</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

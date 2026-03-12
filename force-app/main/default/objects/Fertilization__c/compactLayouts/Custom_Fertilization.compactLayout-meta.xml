@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Custom_Fertilization</fullName>
+    <fields>Donor_Selection__c</fields>
+    <fields>Fertilization_Date__c</fields>
+    <fields>Fertilization_Clinic__c</fields>
+    <label>Custom Fertilization</label>
+</CompactLayout>

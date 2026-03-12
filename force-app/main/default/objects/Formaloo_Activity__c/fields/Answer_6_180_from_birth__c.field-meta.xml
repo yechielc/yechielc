@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Answer_6_180_from_birth__c</fullName>
+    <description>&quot;6. We&apos;d be happy to invite you to join a warm and supportive community of surrogacy families.
+In this group, you can participate in events and seminars, join online discussions, share your experience and support new intended parents starting their journey.
+Would you be interested in hearing more details?&quot;
+6.     נשמח להציע לך להצטרף לקהילה תומכת וחמה של משפחות פונדקאות, בה ניתן לקחת חלק במפגשים ואירועים, להשתתף בסמינרים ומפגשים, להיות חלק משיח מקוון, לשתף מניסיונך האישי — ולסייע להורים שבתחילת דרכם. האם תרצ/ו לשמוע פרטים נוספים?</description>
+    <inlineHelpText>6. We&apos;d be happy to invite you to join a warm and supportive community of surrogacy families.
+6.     נשמח להציע לך להצטרף לקהילה תומכת וחמה של משפחות פונדקאות, בה ניתן לקחת חלק במפגשים ואירועים, להשתתף בסמינרים ומפגשים,</inlineHelpText>
+    <label>Answer 6 - 180 from birth</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Like</fullName>
+                <default>false</default>
+                <label>Like</label>
+            </value>
+            <value>
+                <fullName>Dislike</fullName>
+                <default>false</default>
+                <label>Dislike</label>
+            </value>
+            <value>
+                <fullName>כן</fullName>
+                <default>false</default>
+                <label>כן</label>
+            </value>
+            <value>
+                <fullName>לא</fullName>
+                <default>false</default>
+                <label>לא</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

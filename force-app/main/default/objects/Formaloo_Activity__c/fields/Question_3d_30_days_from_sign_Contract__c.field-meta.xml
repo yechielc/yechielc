@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Question_3d_30_days_from_sign_Contract__c</fullName>
+    <description>d. The cost structure and payment timeline
+ד. פריסת התשלומים ולוחות הזמנים לתשלום</description>
+    <externalId>false</externalId>
+    <inlineHelpText>d. The cost structure and payment timeline
+ד. פריסת התשלומים ולוחות הזמנים לתשלום</inlineHelpText>
+    <label>Question 3d - 30 days from sign Contract</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,1684 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Cancel_Reason_Other_is_blank</name>
+        <label>Cancel Reason Other is blank</label>
+        <locationX>776</locationX>
+        <locationY>9551</locationY>
+        <customErrorMessages>
+            <errorMessage>If You chose &apos;Other&apos; as a reason, please fill the field Cancelation Reason- Other</errorMessage>
+            <fieldSelection>Cancelation_Reason_Other__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>Status Process 1 must be marked as &apos;Canceled&apos; when a cancellation date exists</description>
+        <name>Cancelation_Reason_Empty</name>
+        <label>Cancelation Reason Empty</label>
+        <locationX>858</locationX>
+        <locationY>6899</locationY>
+        <customErrorMessages>
+            <errorMessage>Please fill Cancelation Date and Reason</errorMessage>
+            <fieldSelection>Cancelation_Reason__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Cancelation_Reason_Other_must_be_filled</name>
+        <label>Cancelation Reason Other must be filled</label>
+        <locationX>815</locationX>
+        <locationY>8399</locationY>
+        <customErrorMessages>
+            <errorMessage>When choosing Cancelation Reason as &apos;Other&apos;, you must fill Cancelation Reason other</errorMessage>
+            <fieldSelection>Cancelation_Reason_Other__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>Cancelation Reason must be filled if Contract Cancelation date has value</description>
+        <name>Contract_Cancelation_Error</name>
+        <label>Contract Cancelation Error</label>
+        <locationX>501</locationX>
+        <locationY>9335</locationY>
+        <customErrorMessages>
+            <errorMessage>Cancelation Reason must be filled if Contract Cancelation date has value.</errorMessage>
+            <fieldSelection>Cancelation_Reason__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Double_Cancel_Error_Double</name>
+        <label>Double Cancel Error Double</label>
+        <locationX>287</locationX>
+        <locationY>8075</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Fill Contract Cancelation date</errorMessage>
+            <fieldSelection>Contract_Cancelation_date__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Double_Cancel_Reason</name>
+        <label>Double Cancel Reason</label>
+        <locationX>551</locationX>
+        <locationY>8183</locationY>
+        <customErrorMessages>
+            <errorMessage>Please fill Cancelation Reason</errorMessage>
+            <fieldSelection>Cancelation_Reason__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>Status Process 1 must be marked as &apos;Canceled&apos; when a cancellation date exists</description>
+        <name>Error_message_Single</name>
+        <label>Error message Single</label>
+        <locationX>594</locationX>
+        <locationY>6791</locationY>
+        <customErrorMessages>
+            <errorMessage>Please fill Cancelation Date and Reason</errorMessage>
+            <fieldSelection>Contract_Cancelation_date__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>When updating the Program Destination field, you must provide both the Updated Date and the Reason for the update.</description>
+        <name>Fill_Update_Program_Reason</name>
+        <label>Fill Update Program Reason</label>
+        <locationX>314</locationX>
+        <locationY>3755</locationY>
+        <customErrorMessages>
+            <errorMessage>When updating the Program Destination field, you must provide both the Updated Date and the Reason for the update.</errorMessage>
+            <fieldSelection>Update_Program_Reason__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>When updating the Program Destination field, you must provide both the Updated Date and the Reason for the update.</description>
+        <name>Fill_Update_ProgramDate</name>
+        <label>Fill Update ProgramDate</label>
+        <locationX>50</locationX>
+        <locationY>3647</locationY>
+        <customErrorMessages>
+            <errorMessage>When updating the Program Destination field, you must provide both the Updated Date and the Reason for the update.</errorMessage>
+            <fieldSelection>Update_Program_date__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Other_reason_must_be_filled</name>
+        <label>Other reason must be filled</label>
+        <locationX>1122</locationX>
+        <locationY>7115</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Fill Cancelation Reason Other when Choosing other for Cancelation Reason</errorMessage>
+            <fieldSelection>Cancelation_Reason_Other__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Date_2_must_be_filled</name>
+        <label>Plan Date 2 must be filled</label>
+        <locationX>594</locationX>
+        <locationY>1319</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Fill Plan Date &amp; Reason 2</errorMessage>
+            <fieldSelection>Update_Plan_date_2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Date_Reason_must_be_filled</name>
+        <label>Plan Date</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <customErrorMessages>
+            <errorMessage>When updating the Plan field, you must provide both the Updated Date and the Reason for the update.</errorMessage>
+            <fieldSelection>Updated_Plan_date__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Reason_is_blank</name>
+        <label>Plan Reason is blank</label>
+        <locationX>314</locationX>
+        <locationY>719</locationY>
+        <customErrorMessages>
+            <errorMessage>When updating the Plan field, you must provide both the Updated Date and the Reason for the update.</errorMessage>
+            <fieldSelection>Updated_Plan_Reason__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Reason_is_Empty2</name>
+        <label>Plan Reason is Empty 2</label>
+        <locationX>858</locationX>
+        <locationY>1427</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Fill Plan Date &amp; Reason 2</errorMessage>
+            <fieldSelection>Update_Plan_Reason_2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Reason_is_Empty_3</name>
+        <label>Plan Reason is Empty 3</label>
+        <locationX>1403</locationX>
+        <locationY>2243</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Fill Plan Date &amp; Reason 3</errorMessage>
+            <fieldSelection>Update_Plan_Reason_3__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Reason_Other_2_is_empty</name>
+        <label>Plan Reason Other 2 is empty</label>
+        <locationX>1122</locationX>
+        <locationY>1643</locationY>
+        <customErrorMessages>
+            <errorMessage>Please fill other reason when choosing &apos;Other&apos; in Plan Reason Other 2</errorMessage>
+            <fieldSelection>Updated_Plan_Reason_Other_2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Reason_Other_3_is_empty</name>
+        <label>Plan Reason Other 3 is empty</label>
+        <locationX>1667</locationX>
+        <locationY>2459</locationY>
+        <customErrorMessages>
+            <errorMessage>Please fill other reason when choosing &apos;Other&apos; in Plan Reason Other 3</errorMessage>
+            <fieldSelection>Updated_Plan_Reason_Other_3__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Plan_Reason_Other_Empty</name>
+        <label>Plan Reason Other is empty</label>
+        <locationX>578</locationX>
+        <locationY>935</locationY>
+        <connector>
+            <targetReference>Check_if_Plan_Date_2_empty</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Please fill other reason when choosing &apos;Other&apos; in Plan Reason Other</errorMessage>
+            <fieldSelection>Updated_Plan_Reason_Other__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>If the field Contract_Cancelation_date__c is not empty while the Plan contains family or double, both Process&apos; status must be canceled.</description>
+        <name>Process_1_Stage_not_Canceled</name>
+        <label>Process 1 - Stage not Canceled</label>
+        <locationX>765</locationX>
+        <locationY>10043</locationY>
+        <customErrorMessages>
+            <errorMessage>Process 1 Stage must be canceled if Contract Cancelation date is filled</errorMessage>
+            <fieldSelection>Status_process_1__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>If the field Contract_Cancelation_date__c is not empty while the Plan contains family or double, both Process&apos; status must be canceled.</description>
+        <name>Process_2_Stage_not_Canceled</name>
+        <label>Process 2 - Stage not Canceled</label>
+        <locationX>1029</locationX>
+        <locationY>10259</locationY>
+        <customErrorMessages>
+            <errorMessage>Process 2 Stage must be canceled if Contract Cancelation date is filled</errorMessage>
+            <fieldSelection>Status_process_2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Program_Date_is_blank2</name>
+        <label>Program Date is blank 2</label>
+        <locationX>594</locationX>
+        <locationY>4463</locationY>
+        <customErrorMessages>
+            <errorMessage>When changing Program/Destination must filled Update Program Date</errorMessage>
+            <fieldSelection>Update_Program_date_2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Program_Date_is_blank_3</name>
+        <label>Program Date is blank 3</label>
+        <locationX>1139</locationX>
+        <locationY>5279</locationY>
+        <customErrorMessages>
+            <errorMessage>When changing Program/Destination must filled Update Program Date</errorMessage>
+            <fieldSelection>Update_Program_date_3__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Program_Reason_2_is_empty</name>
+        <label>Program Reason 2 is empty</label>
+        <locationX>858</locationX>
+        <locationY>4571</locationY>
+        <customErrorMessages>
+            <errorMessage>When changing Program/Destination must filled Update Program Date</errorMessage>
+            <fieldSelection>Update_Program_Reason_2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Program_Reason_2_other_is_empty</name>
+        <label>Program Reason 2 other is empty</label>
+        <locationX>1122</locationX>
+        <locationY>4787</locationY>
+        <customErrorMessages>
+            <errorMessage>When choosing other in Program reason must fill Program reason other</errorMessage>
+            <fieldSelection>Updated_Program_Reason_Other_2__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Program_Reason_3_is_empty</name>
+        <label>Program Reason 3 is empty</label>
+        <locationX>1403</locationX>
+        <locationY>5387</locationY>
+        <customErrorMessages>
+            <errorMessage>When changing Program/Destination must filled Update Program Date</errorMessage>
+            <fieldSelection>Update_Program_Reason_3__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Program_Reason_3_other_is_empty</name>
+        <label>Program Reason 3 other is empty</label>
+        <locationX>1667</locationX>
+        <locationY>5603</locationY>
+        <customErrorMessages>
+            <errorMessage>When choosing other in Program reason must fill Program reason other</errorMessage>
+            <fieldSelection>Updated_Program_Reason_Other_3__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Program_Reason_Other_is_empty</name>
+        <label>Program Reason Other is empty</label>
+        <locationX>578</locationX>
+        <locationY>3971</locationY>
+        <customErrorMessages>
+            <errorMessage>If Program Reason is &apos;Other&apos; must fill Program Reason Other</errorMessage>
+            <fieldSelection>Updated_Program_Reason_Other__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Update_Plan_Date_3</name>
+        <label>Update Plan Date 3</label>
+        <locationX>1139</locationX>
+        <locationY>2135</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Fill Plan Date &amp; Reason 3</errorMessage>
+            <fieldSelection>Update_Plan_date_3__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Cancelation_Reason_is_other</name>
+        <label>Cancelation Reason is other</label>
+        <locationX>1062</locationX>
+        <locationY>9335</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Process_1_status_is_Canceled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Other</defaultConnectorLabel>
+        <rules>
+            <name>Cancelation_reason_Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Cancel_reason_is_other</targetReference>
+            </connector>
+            <label>Cancelation reason Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Cancel_reason_is_other</name>
+        <label>Check if Cancel reason is other</label>
+        <locationX>908</locationX>
+        <locationY>9443</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Process_1_status_is_Canceled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Cancel_Reason_is_other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason_Other__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cancel_Reason_Other_is_blank</targetReference>
+            </connector>
+            <label>Cancel Reason is other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Cancel_Reason_Other_Reason_Filled</name>
+        <label>Check if Cancel Reason Other Reason Filled</label>
+        <locationX>947</locationX>
+        <locationY>8291</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Contract_Cancelation_Date_is_filled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cancel Reason other filled</defaultConnectorLabel>
+        <rules>
+            <name>Cancel_Reason_Other_not_filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason_Other__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cancelation_Reason_Other_must_be_filled</targetReference>
+            </connector>
+            <label>Cancel Reason Other not filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Cancelation_Date_is_empty</name>
+        <label>Check if Cancelation Date is empty</label>
+        <locationX>557</locationX>
+        <locationY>7967</locationY>
+        <defaultConnector>
+            <targetReference>Double_Cancelation_Reason_Empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Double_Cancelation_Date_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contract_Cancelation_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Contract_Cancelation_date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Double_Cancel_Error_Double</targetReference>
+            </connector>
+            <label>Double Cancelation Date Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Cancelation_Reason_is_Empty</name>
+        <label>Check if Cancelation Reason is Empty</label>
+        <locationX>1133</locationX>
+        <locationY>6791</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Cancelation_Reason_is_other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cancelation Reason not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Cancelation_Reason_is_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cancelation_Reason_Empty</targetReference>
+            </connector>
+            <label>Cancelation Reason is empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Cancelation_Reason_is_other</name>
+        <label>Check if Cancelation Reason is other</label>
+        <locationX>1408</locationX>
+        <locationY>6899</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Deal_is_Single</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Other</defaultConnectorLabel>
+        <rules>
+            <name>Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Filled_Cancelation_Reason_Other</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Canel_Reason_Other</name>
+        <label>Check if Canel Reason Other</label>
+        <locationX>1101</locationX>
+        <locationY>8183</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Contract_Cancelation_Date_is_filled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cancel Reason not other</defaultConnectorLabel>
+        <rules>
+            <name>Cancel_Reason_Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Cancel_Reason_Other_Reason_Filled</targetReference>
+            </connector>
+            <label>Cancel Reason Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Contract_Cancelation_Date_is_filled</name>
+        <label>Check if Contract Cancelation Date is filled</label>
+        <locationX>1301</locationX>
+        <locationY>9119</locationY>
+        <defaultConnectorLabel>Not Filled</defaultConnectorLabel>
+        <rules>
+            <name>Contract_Cancelation_filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contract_Cancelation_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Contract_Cancelation_reason_is_filled</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Contract Cancelation filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Contract_Cancelation_reason_is_filled</name>
+        <label>Check if Contract Cancelation reason is filled</label>
+        <locationX>781</locationX>
+        <locationY>9227</locationY>
+        <defaultConnector>
+            <targetReference>Cancelation_Reason_is_other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cancelation Reason filled</defaultConnectorLabel>
+        <rules>
+            <name>Cancelation_Reason_not_filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Contract_Cancelation_Error</targetReference>
+            </connector>
+            <label>Cancelation Reason not filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Date_2_empty</name>
+        <label>Check if Plan Date 2 empty</label>
+        <locationX>864</locationX>
+        <locationY>1211</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Reason_2_is_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Date 2 not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Date_2_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_date_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Date_2_must_be_filled</targetReference>
+            </connector>
+            <label>Plan Date 2 Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Date_3_is_Empty</name>
+        <label>Check if Plan Date 3 is Empty</label>
+        <locationX>1408</locationX>
+        <locationY>2027</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Reason_3_is_Empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Date 3 Not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Date_3_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_date_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_date_2__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_date_3__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Plan_Date_3</targetReference>
+            </connector>
+            <label>Plan Date 3 Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Date_is_empty</name>
+        <label>Check if Plan Date is empty</label>
+        <locationX>319</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Reason_is_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Date_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Date_Reason_must_be_filled</targetReference>
+            </connector>
+            <label>Plan Date Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Deal_is_Single</name>
+        <label>Check if Plan Deal is Single</label>
+        <locationX>1301</locationX>
+        <locationY>7751</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Contract_Cancelation_Date_is_filled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Single Plan</defaultConnectorLabel>
+        <rules>
+            <name>Double_Family</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Double</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Family</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Process_2_is_canceled</targetReference>
+            </connector>
+            <label>Double / Family</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_is_Double_or_Single_Plan</name>
+        <label>Check if Plan is Double or Single Plan</label>
+        <locationX>1359</locationX>
+        <locationY>10043</locationY>
+        <defaultConnectorLabel>Single Plan</defaultConnectorLabel>
+        <rules>
+            <name>Double_Plan</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Double</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Family</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_If_Process_2_Status_is_Canceled</targetReference>
+            </connector>
+            <label>Double Plan</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_2_is_empty</name>
+        <label>Check if Plan Reason 2 is empty</label>
+        <locationX>1133</locationX>
+        <locationY>1319</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Reason_2_Other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Reason 2 Not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Reason_2_is_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_Reason_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Reason_is_Empty2</targetReference>
+            </connector>
+            <label>Plan Reason 2 is Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_2_Other</name>
+        <label>Check if Plan Reason 2 Other</label>
+        <locationX>1408</locationX>
+        <locationY>1427</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Date_3_is_Empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Other</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Reason_2_is_other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_Reason_2__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Plan_Reason_2_Other_reason_is_filled</targetReference>
+            </connector>
+            <label>Plan Reason 2 is other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_2_Other_reason_is_filled</name>
+        <label>Check if Plan Reason 2 Other reason is filled</label>
+        <locationX>1254</locationX>
+        <locationY>1535</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Date_3_is_Empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Reason Other 2 filled</defaultConnectorLabel>
+        <rules>
+            <name>Please_Reason_2_Other_not_Filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason_Other_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Reason_Other_2_is_empty</targetReference>
+            </connector>
+            <label>Please Reason 2 Other not Filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_3_is_Empty</name>
+        <label>Check if Plan Reason 3 is Empty</label>
+        <locationX>1678</locationX>
+        <locationY>2135</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Reason_3_is_Other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Reason 3 not empty</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Reason_3_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_Reason_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_Reason_2__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_Reason_3__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Reason_is_Empty_3</targetReference>
+            </connector>
+            <label>Plan Reason 3 empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_3_is_Other</name>
+        <label>Check if Plan Reason 3 is Other</label>
+        <locationX>1953</locationX>
+        <locationY>2243</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Updated_Program</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Reason 3 not other</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Reason_3_is_Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Plan_Reason_3__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Update_Plan_Reason_3_Other_reason_is_filled</targetReference>
+            </connector>
+            <label>Plan Reason 3 is Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_is_empty</name>
+        <label>Check if Plan Reason is empty</label>
+        <locationX>589</locationX>
+        <locationY>611</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Reason_is_Other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Reason is not empty</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Reason_is_empty_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Reason_is_blank</targetReference>
+            </connector>
+            <label>Plan Reason is empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_is_Other</name>
+        <label>Check if Plan Reason is Other</label>
+        <locationX>864</locationX>
+        <locationY>719</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Date_2_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Reason not other</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Reason_is_other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Plan_Reason_Other_is_filled</targetReference>
+            </connector>
+            <label>Plan Reason is other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Plan_Reason_Other_is_filled</name>
+        <label>Check if Plan Reason Other is filled</label>
+        <locationX>710</locationX>
+        <locationY>827</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Date_2_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan Reason Other Filled</defaultConnectorLabel>
+        <rules>
+            <name>Plan_Reason_Other_Not_filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason_Other__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Reason_Other_Empty</targetReference>
+            </connector>
+            <label>Plan Reason Other Not filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Process_1_status_is_Canceled</name>
+        <label>Check if Process 1 status is Canceled</label>
+        <locationX>1062</locationX>
+        <locationY>9935</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_is_Double_or_Single_Plan</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Canceled</defaultConnectorLabel>
+        <rules>
+            <name>Process_1_Not_Canceled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status_process_1__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Process_1_Stage_not_Canceled</targetReference>
+            </connector>
+            <label>Process 1 Not Canceled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Process_2_is_canceled</name>
+        <label>Check if Process 2 is canceled</label>
+        <locationX>994</locationX>
+        <locationY>7859</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Contract_Cancelation_Date_is_filled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Process 2 Not Canceled</defaultConnectorLabel>
+        <rules>
+            <name>Process_2_is_canceled</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status_process_2__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Cancelation_Date_is_empty</targetReference>
+            </connector>
+            <label>Process 2 is canceled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_If_Process_2_Status_is_Canceled</name>
+        <label>Check If Process 2 Status is Canceled</label>
+        <locationX>1161</locationX>
+        <locationY>10151</locationY>
+        <defaultConnectorLabel>Canceled</defaultConnectorLabel>
+        <rules>
+            <name>Process_2_Not_Canceled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status_process_2__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Process_2_Stage_not_Canceled</targetReference>
+            </connector>
+            <label>Process 2 Not Canceled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Date_2_empty</name>
+        <label>Check if Program Date 2 empty</label>
+        <locationX>864</locationX>
+        <locationY>4355</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Reason_2_is_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Date 2 not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Program_Date_2_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Program_Date_is_blank2</targetReference>
+            </connector>
+            <label>Program Date 2 empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Date_3_is_empty</name>
+        <label>Check if Program Date 3 is empty</label>
+        <locationX>1408</locationX>
+        <locationY>5171</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Reason_3_is_Empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Date 3 not empty</defaultConnectorLabel>
+        <rules>
+            <name>Program_Date_3_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date_2__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date_3__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Program_Date_is_blank_3</targetReference>
+            </connector>
+            <label>Program Date 3 empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Date_is_Empty</name>
+        <label>Check if Program Date is Empty</label>
+        <locationX>319</locationX>
+        <locationY>3539</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Update_Program_Reason_Filled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update Plan Not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Update_Plan_Date_Not_Filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Fill_Update_ProgramDate</targetReference>
+            </connector>
+            <label>Update Plan Date Not Filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_2_is_empty</name>
+        <label>Check if Program Reason 2 is empty</label>
+        <locationX>1133</locationX>
+        <locationY>4463</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Reason_2_is_Other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason 2 not empty</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_2_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Program_Reason_2_is_empty</targetReference>
+            </connector>
+            <label>Program Reason 2 empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_2_is_Other</name>
+        <label>Check if Program Reason 2 is Other</label>
+        <locationX>1408</locationX>
+        <locationY>4571</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Date_3_is_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason 2 not Other</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_2_Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason_2__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Program_Reason_2_other_is_empty</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Program Reason 2 Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_2_other_is_empty</name>
+        <label>Check if Program Reason 2 other is empty</label>
+        <locationX>1254</locationX>
+        <locationY>4679</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Date_3_is_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason other 2 not empty</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_other_2_is_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Program_Reason_Other_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Program_Reason_2_other_is_empty</targetReference>
+            </connector>
+            <label>Program Reason other 2 is empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_3_is_Empty</name>
+        <label>Check if Program Reason 3 is Empty</label>
+        <locationX>1678</locationX>
+        <locationY>5279</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Reason_3_is_Other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason 3 not empty</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_3_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason_2__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason_2__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason_3__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Program_Reason_3_is_empty</targetReference>
+            </connector>
+            <label>Program Reason 3 Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_3_is_Other</name>
+        <label>Check if Program Reason 3 is Other</label>
+        <locationX>1953</locationX>
+        <locationY>5387</locationY>
+        <defaultConnector>
+            <targetReference>Process_1_changed_to_cancel</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason 3 not Other</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_3_is_Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason_3__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Program_Reason_Other_3_is_blank</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Program Reason 3 is Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_is_Other</name>
+        <label>Check if Program Reason is Other</label>
+        <locationX>864</locationX>
+        <locationY>3755</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Date_2_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason not Other</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Program_Reason_other_reason_empty</targetReference>
+            </connector>
+            <label>Program Reason other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_Other_3_is_blank</name>
+        <label>Check if Program Reason Other 3 is blank</label>
+        <locationX>1799</locationX>
+        <locationY>5495</locationY>
+        <defaultConnector>
+            <targetReference>Process_1_changed_to_cancel</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason other 3 not blank</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_3_other_blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Program_Reason_Other_3__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Program_Reason_3_other_is_empty</targetReference>
+            </connector>
+            <label>Program Reason 3 other blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Program_Reason_other_reason_empty</name>
+        <label>Check if Program Reason other reason empty</label>
+        <locationX>710</locationX>
+        <locationY>3863</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Date_2_empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason Other not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Program_Reason_Other_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Program_Reason_Other__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Program_Reason_Other_is_empty</targetReference>
+            </connector>
+            <label>Program Reason Other Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Update_Plan_Reason_3_Other_reason_is_filled</name>
+        <label>Check if Update Plan Reason 3 Other reason is filled</label>
+        <locationX>1799</locationX>
+        <locationY>2351</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Updated_Program</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Other Plan reason 3 is filled</defaultConnectorLabel>
+        <rules>
+            <name>Other_plan_reason_3_empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Updated_Plan_Reason_Other_3__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Plan_Reason_Other_3_is_empty</targetReference>
+            </connector>
+            <label>Other plan reason 3 empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Update_Program_Reason_Filled</name>
+        <label>Check if Update Program Reason Filled</label>
+        <locationX>589</locationX>
+        <locationY>3647</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Program_Reason_is_Other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Reason not empty</defaultConnectorLabel>
+        <rules>
+            <name>Update_Program_Reason_Filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Update_Program_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Fill_Update_Program_Reason</targetReference>
+            </connector>
+            <label>Update Program Reason Filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Updated_Program</name>
+        <label>Check if Updated Program</label>
+        <locationX>1301</locationX>
+        <locationY>3431</locationY>
+        <defaultConnector>
+            <targetReference>Process_1_changed_to_cancel</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Program Not Updated</defaultConnectorLabel>
+        <rules>
+            <name>Program_Updated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Program_Destination__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Program_Destination__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Program_Date_is_Empty</targetReference>
+            </connector>
+            <label>Program Updated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Contract_Cancelation_Date_Filled</name>
+        <label>Contract Cancelation Date Filled?</label>
+        <locationX>864</locationX>
+        <locationY>6683</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Cancelation_Reason_is_Empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Filled</defaultConnectorLabel>
+        <rules>
+            <name>Cancelation_Date_not_filled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contract_Cancelation_date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error_message_Single</targetReference>
+            </connector>
+            <label>Cancelation Date not filled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Double_Cancelation_Reason_Empty</name>
+        <label>Double Cancelation Reason Empty</label>
+        <locationX>826</locationX>
+        <locationY>8075</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Canel_Reason_Other</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Empty</defaultConnectorLabel>
+        <rules>
+            <name>Cancelation_Reason_Empty_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Double_Cancel_Reason</targetReference>
+            </connector>
+            <label>Cancelation Reason Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Filled_Cancelation_Reason_Other</name>
+        <label>Filled Cancelation Reason Other?</label>
+        <locationX>1254</locationX>
+        <locationY>7007</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Deal_is_Single</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Filled_Reason_Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Cancelation_Reason_Other__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Other_reason_must_be_filled</targetReference>
+            </connector>
+            <label>Filled Reason Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>New_Journey</name>
+        <label>New Journey?</label>
+        <locationX>543</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Plan_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not New</defaultConnectorLabel>
+        <rules>
+            <name>Journey_Is_New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Journey Is New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Ensures that when Plan or Program Destination fields are updated (not from blank), Updated Date and Updated Reason must be filled.</description>
+        <name>Plan_Changed</name>
+        <label>Plan Changed?</label>
+        <locationX>1301</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Updated_Program</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Plan did not change</defaultConnectorLabel>
+        <rules>
+            <name>Plan_had_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Plan__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Plan__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Plan_Date_is_empty</targetReference>
+            </connector>
+            <label>Plan had changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Process_1_changed_to_cancel</name>
+        <label>Process 1 changed to cancel</label>
+        <locationX>1301</locationX>
+        <locationY>6575</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Plan_Deal_is_Single</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Process 1 Not Canceled</defaultConnectorLabel>
+        <rules>
+            <name>Cancel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status_process_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Contract_Cancelation_Date_Filled</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Cancel</label>
+        </rules>
+    </decisions>
+    <description>[04/05/2025] [Neev] - A flow to handle all the validation rules regarding Changing Program Date / Reason and Status Cancelations [Issue Number 000020172]</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Journey Create &amp; Update Before Save VRs {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Journey Create &amp; Update Before Save VRs</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>417</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>New_Journey</targetReference>
+        </connector>
+        <object>Journey__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

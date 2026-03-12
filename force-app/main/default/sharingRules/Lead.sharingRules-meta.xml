@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Australia_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Australia Territory</label>
+        <sharedTo>
+            <group>AUS_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Australia</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Brazil_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Brazil Territory</label>
+        <sharedTo>
+            <group>Brazil_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Brazil</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>East_Asia_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>East Asia Territory</label>
+        <sharedTo>
+            <group>East_Asia_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>East Asia</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>India</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>India</label>
+        <sharedTo>
+            <group>India</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Lead_Original_Country__c</field>
+            <operation>equals</operation>
+            <value>India</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Israel_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Israel Territory</label>
+        <sharedTo>
+            <group>Israel_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Brazil,China,Other,Japan,Nordic - Sweden,Nordic,Israel,North America,Australia</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Japan_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Japan Territory</label>
+        <sharedTo>
+            <group>Japan_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Japan</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>North_America_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>North America Territory</label>
+        <sharedTo>
+            <group>North_US_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>North America</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>SW_Denemark_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>SW/Denemark Territory</label>
+        <sharedTo>
+            <group>SW_Denemark_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Nordic - Sweden,Nordic</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Western_Europe_Territory</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Western Europe Territory</label>
+        <sharedTo>
+            <group>Western_Europe_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Territory__c</field>
+            <operation>equals</operation>
+            <value>Western Europe</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

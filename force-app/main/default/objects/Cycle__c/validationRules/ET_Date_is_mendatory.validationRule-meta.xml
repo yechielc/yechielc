@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ET_Date_is_mendatory</fullName>
+    <active>false</active>
+    <description>If Sub Status = ET than the field ET Date is mandatory</description>
+    <errorConditionFormula>ISPICKVAL( Sub_Status__c , &quot;ET&quot;)  &amp;&amp; 
+ ISBLANK( ET_Date__c )</errorConditionFormula>
+    <errorDisplayField>ET_Date__c</errorDisplayField>
+    <errorMessage>Please fill ET Date</errorMessage>
+</ValidationRule>

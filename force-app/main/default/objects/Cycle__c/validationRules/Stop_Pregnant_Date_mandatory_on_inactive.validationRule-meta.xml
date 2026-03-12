@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stop_Pregnant_Date_mandatory_on_inactive</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR( ISPICKVAL(Sub_Status__c , &apos;Negative Beta&apos;),
+			ISPICKVAL(Sub_Status__c , &apos;Mis-C/Abortion&apos;)),
+  ISBLANK(Stop_Pregnant_Date__c ) 
+)</errorConditionFormula>
+    <errorDisplayField>Stop_Pregnant_Date__c</errorDisplayField>
+    <errorMessage>You need to update Stop Pregnant Date fields when choosing &apos;Negative Beta&apos; OR &apos;Mis-C/Abortion&apos;</errorMessage>
+</ValidationRule>

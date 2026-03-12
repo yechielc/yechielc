@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GEO_GGRC_IPs_at_Destination</fullName>
+    <columns>NAME</columns>
+    <columns>Account_Number__c</columns>
+    <columns>Clinic__c</columns>
+    <columns>Household__c</columns>
+    <columns>First_IP_Name_TXT__c</columns>
+    <columns>Plan__c</columns>
+    <columns>Status_process_1__c</columns>
+    <columns>Current_step_process_1__c</columns>
+    <columns>Contract_Signed_Date__c</columns>
+    <columns>Territory__c</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Program_Destination__c</field>
+        <operation>equals</operation>
+        <value>Georgia - GGRC</value>
+    </filters>
+    <filters>
+        <field>Status_process_1__c</field>
+        <operation>contains</operation>
+        <value>Active pregnancy,Post pregnanacy</value>
+    </filters>
+    <filters>
+        <field>Current_step_process_1__c</field>
+        <operation>includes</operation>
+        <value>IPs arrived at destination</value>
+    </filters>
+    <label>GEO - GGRC IPs at Destination</label>
+    <sharedTo>
+        <group>Georgia_HQ_team</group>
+    </sharedTo>
+</ListView>

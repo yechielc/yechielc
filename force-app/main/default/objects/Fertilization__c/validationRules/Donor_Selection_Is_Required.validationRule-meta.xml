@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Donor_Selection_Is_Required</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK(Intended_Mother__c)
+ &amp;&amp; 
+ 
+ISBLANK(Donor_Selection__c)</errorConditionFormula>
+    <errorDisplayField>Donor_Selection__c</errorDisplayField>
+    <errorMessage>Please add a value in Donor/Intended Mother or Donor Selection fields</errorMessage>
+</ValidationRule>

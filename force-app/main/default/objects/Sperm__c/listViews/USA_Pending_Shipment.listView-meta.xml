@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>USA_Pending_Shipment</fullName>
+    <columns>NAME</columns>
+    <columns>Intended_Parent__c</columns>
+    <columns>Current_Sperm_Location__c</columns>
+    <columns>Destination_Clinic__c</columns>
+    <columns>Shipping_Date__c</columns>
+    <columns>Sperm_Washing__c</columns>
+    <columns>WFI_Consents__c</columns>
+    <columns>WFI_FDA_Questionnaire__c</columns>
+    <columns>Male_History__c</columns>
+    <columns>Initial_Screening_Checklist__c</columns>
+    <columns>COVID19_Screening_Questionnaire__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Current_Sperm_Location__c</field>
+        <operation>equals</operation>
+        <value>Assuta</value>
+    </filters>
+    <filters>
+        <field>Destination_Clinic__c</field>
+        <operation>equals</operation>
+        <value>WFI,CCRH,Oma</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Schedule Sperm collection,Pending Shipment,On Hold</value>
+    </filters>
+    <label>WFI - USA Pending Shipment</label>
+</ListView>

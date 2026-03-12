@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Collect all the records</description>
+        <name>Payment_Plans_Collection</name>
+        <label>Payment Plans Collection</label>
+        <locationX>264</locationX>
+        <locationY>576</locationY>
+        <assignmentItems>
+            <assignToReference>PaymentPlanColl</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_through_payment_plans</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_through_payment_plans</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_the_status</name>
+        <label>Update the status</label>
+        <locationX>264</locationX>
+        <locationY>468</locationY>
+        <assignmentItems>
+            <assignToReference>Loop_through_payment_plans.Payment_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Sent for Approval</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Payment_Plans_Collection</targetReference>
+        </connector>
+    </assignments>
+    <description>29.06 Yaniv- update schedule time for 16:30 (QA test)
+Neev - 28.6.2023 - created schedule trigger flow to update payment plans status from On-Hold to Send for Approval</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Formula to get today&apos;s date</description>
+        <name>Today</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <interviewLabel>Payment Plan Schedule Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Payment Plan Schedule Flow</label>
+    <loops>
+        <name>Loop_through_payment_plans</name>
+        <label>Loop through payment plans</label>
+        <locationX>176</locationX>
+        <locationY>360</locationY>
+        <collectionReference>Get_payment_Plans</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Update_the_status</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Payment_Plans_Status</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Get payment plans from today with status on hold</description>
+        <name>Get_payment_Plans</name>
+        <label>Get payment Plans</label>
+        <locationX>176</locationX>
+        <locationY>252</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_through_payment_plans</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Payment_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>On Hold</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Resume_date__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Today</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Payment_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Payment_Plans_Status</name>
+        <label>Update Payment Plans Status</label>
+        <locationX>176</locationX>
+        <locationY>768</locationY>
+        <inputReference>PaymentPlanColl</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_payment_Plans</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2024-04-11</startDate>
+            <startTime>06:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>PaymentPlanColl</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Payment_Request__c</objectType>
+    </variables>
+</Flow>

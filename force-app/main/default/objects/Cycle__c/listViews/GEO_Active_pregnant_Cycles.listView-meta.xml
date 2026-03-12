@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GEO_Active_pregnant_Cycles</fullName>
+    <columns>Account_Number__c</columns>
+    <columns>Journey__c</columns>
+    <columns>Household__c</columns>
+    <columns>NAME</columns>
+    <columns>ET_Date__c</columns>
+    <columns>Pregnancy_Week_Days__c</columns>
+    <columns>Due_Date__c</columns>
+    <columns>Pregnancy_Type__c</columns>
+    <columns>Sub_Status__c</columns>
+    <columns>Surrogate__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>Chachava,GGRC</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <filters>
+        <field>Sub_Status__c</field>
+        <operation>contains</operation>
+        <value>ET,Pregnant</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>notContain</operation>
+        <value>ARM</value>
+    </filters>
+    <label>GEO-Active pregnant Cycles</label>
+</ListView>

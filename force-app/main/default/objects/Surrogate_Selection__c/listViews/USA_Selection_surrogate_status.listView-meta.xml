@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>USA_Selection_surrogate_status</fullName>
+    <columns>NAME</columns>
+    <columns>Journey__c</columns>
+    <columns>IP_Surrogate_Match__c</columns>
+    <columns>Status_Selection__c</columns>
+    <columns>IP_Stopped_the_Journey__c</columns>
+    <columns>Surrogate_Stopped_the_Journey__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>Account_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status_Selection__c</field>
+        <operation>equals</operation>
+        <value>Failed Match</value>
+    </filters>
+    <filters>
+        <field>Journey__c</field>
+        <operation>contains</operation>
+        <value>USA</value>
+    </filters>
+    <filters>
+        <field>LAST_UPDATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2022 12:00 AM</value>
+    </filters>
+    <label>USA - Selection surrogate status</label>
+</ListView>

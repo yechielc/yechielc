@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COL_Selection_surrogate_status</fullName>
+    <columns>NAME</columns>
+    <columns>Journey__c</columns>
+    <columns>Status_Selection__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status_Selection__c</field>
+        <operation>contains</operation>
+        <value>New,Surrogate profile sent to IP,IP profile sent to Surrogate,Skype call,Match,Medical screening,Legal agreement,Failed Match</value>
+    </filters>
+    <filters>
+        <field>Journey__c</field>
+        <operation>contains</operation>
+        <value>COL</value>
+    </filters>
+    <label>COL - Selection surrogate status</label>
+</ListView>

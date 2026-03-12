@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Health_Insurance__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indication of receiving forms for the purchase of life insurance for the surrogate</description>
+    <inlineHelpText>Received application forms for the purchase of life insurance for the surrogate</inlineHelpText>
+    <label>Health Insurance</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

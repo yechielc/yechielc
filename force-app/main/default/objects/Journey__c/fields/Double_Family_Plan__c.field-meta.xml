@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Double_Family_Plan__c</fullName>
+    <description>True if the Plan deal is Double or Family plan</description>
+    <formula>OR(
+ CONTAINS(TEXT( Plan__c ), &apos;Double&apos;) ,
+ CONTAINS(TEXT( Plan__c ), &apos;Family&apos;) 
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>True if the Plan deal is Double or Family plan</inlineHelpText>
+    <label>Double \ Family Plan</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Intended_parent_2</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK( Intended_Parent_2__c )  &amp;&amp; 
+(
+ISBLANK( No_of_Embryos_Sent_to_PGS_IP_2__c ) = false  ||
+ ISBLANK( Frozen_Embryos_without_PGS_IP_2__c )  = false
+)</errorConditionFormula>
+    <errorMessage>You can&apos;t have information on fields &quot;No of embryos pg - IP 2&quot; or &quot;Frozen embryos without pgs IP 2&quot; without intendent parent 2</errorMessage>
+</ValidationRule>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cancelation_Reason__c</fullName>
+    <label>Cancelation Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>IP health condition</fullName>
+                <default>false</default>
+                <label>IP health condition</label>
+            </value>
+            <value>
+                <fullName>Natural pregnancy / Adoption</fullName>
+                <default>false</default>
+                <label>Natural pregnancy / Adoption</label>
+            </value>
+            <value>
+                <fullName>No more embryos left</fullName>
+                <default>false</default>
+                <label>No more embryos left</label>
+            </value>
+            <value>
+                <fullName>Bad service</fullName>
+                <default>false</default>
+                <label>Bad service</label>
+            </value>
+            <value>
+                <fullName>Signed with another agency</fullName>
+                <default>false</default>
+                <label>Signed with another agency</label>
+            </value>
+            <value>
+                <fullName>IPs Separated/Divorced</fullName>
+                <default>false</default>
+                <label>IPs Separated/Divorced</label>
+            </value>
+            <value>
+                <fullName>IPs regret their decision</fullName>
+                <default>false</default>
+                <label>IPs regret their decision</label>
+            </value>
+            <value>
+                <fullName>Financial situation</fullName>
+                <default>false</default>
+                <label>Financial situation</label>
+            </value>
+            <value>
+                <fullName>Legal / Political</fullName>
+                <default>false</default>
+                <label>Legal / Political</label>
+            </value>
+            <value>
+                <fullName>No response from IPs over 12 months</fullName>
+                <default>false</default>
+                <label>No response from IPs over 12 months</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

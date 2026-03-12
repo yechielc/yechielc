@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_required_when_Stage_is_Failed_Mat</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR
+(
+
+ISPICKVAL(Status_Selection__c ,&apos;Failed Match&apos;) &amp;&amp; 
+ISPICKVAL( Reason_Failed_Match__c ,&apos;&apos;),
+
+NOT(ISPICKVAL(Status_Selection__c ,&apos;Failed Match&apos;)) &amp;&amp; 
+NOT(ISPICKVAL( Reason_Failed_Match__c ,&apos;&apos;))
+
+)</errorConditionFormula>
+    <errorMessage>&apos;Reason Failed Match&apos; is required only when status is equal to &quot;Failed Match&quot;</errorMessage>
+</ValidationRule>

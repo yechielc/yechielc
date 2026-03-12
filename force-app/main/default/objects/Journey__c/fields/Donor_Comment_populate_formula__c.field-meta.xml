@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Donor_Comment_populate_formula__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(LEN(Comment_Priority_list_1__c) &gt; 0,
+   1 + 
+   IF(LEN(Comment_Priority_list_2__c) &gt; 0,
+      1 + 
+      IF(LEN(Comment_Priority_list_3__c) &gt; 0,
+         1 + 
+         IF(LEN(Comment_Priority_list_4__c) &gt; 0,
+            1 + 
+            IF(LEN(Comment_Priority_list_5__c) &gt; 0,
+               1 + 
+               IF(LEN(Comment_Priority_list_6__c) &gt; 0,
+                  1 + 
+                  IF(LEN(Comment_Priority_list_7__c) &gt; 0,
+                     1 + 
+                     IF(LEN(Comment_Priority_list_8__c) &gt; 0,
+                        1 + 
+                        IF(LEN(Comment_Priority_list_9__c) &gt; 0,
+                           1 + 
+                           IF(LEN(Comment_Priority_list_10__c) &gt; 0, 1, 0)
+                        ,0)
+                     ,0)
+                  ,0)
+               ,0)
+            ,0)
+         ,0)
+      ,0)
+   ,0)
+,0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Donor Comment populate formula</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

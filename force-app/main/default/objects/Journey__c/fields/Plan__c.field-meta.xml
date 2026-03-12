@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plan__c</fullName>
+    <description>Dependencies Filed</description>
+    <label>Plan Deal</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Program_Destination__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>Plan_Deal</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Mexico</controllingFieldValue>
+            <controllingFieldValue>Armenia</controllingFieldValue>
+            <controllingFieldValue>Colombia</controllingFieldValue>
+            <controllingFieldValue>Georgia - GGRC</controllingFieldValue>
+            <controllingFieldValue>Argentina</controllingFieldValue>
+            <valueName>Guarantee Donor IVF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico</controllingFieldValue>
+            <controllingFieldValue>Armenia</controllingFieldValue>
+            <controllingFieldValue>Colombia</controllingFieldValue>
+            <controllingFieldValue>Georgia - GGRC</controllingFieldValue>
+            <controllingFieldValue>Argentina</controllingFieldValue>
+            <valueName>Double Guarantee Donor IVF-Parallel</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico</controllingFieldValue>
+            <controllingFieldValue>Armenia</controllingFieldValue>
+            <controllingFieldValue>Colombia</controllingFieldValue>
+            <controllingFieldValue>Argentina</controllingFieldValue>
+            <valueName>Double Guarantee Donor IVF-2 Years</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico</controllingFieldValue>
+            <controllingFieldValue>Armenia</controllingFieldValue>
+            <controllingFieldValue>Colombia</controllingFieldValue>
+            <controllingFieldValue>Unknown</controllingFieldValue>
+            <controllingFieldValue>Israel</controllingFieldValue>
+            <controllingFieldValue>Georgia - GGRC</controllingFieldValue>
+            <controllingFieldValue>Argentina</controllingFieldValue>
+            <valueName>Self Extraction</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico</controllingFieldValue>
+            <controllingFieldValue>Armenia</controllingFieldValue>
+            <controllingFieldValue>Colombia</controllingFieldValue>
+            <controllingFieldValue>Georgia - GGRC</controllingFieldValue>
+            <controllingFieldValue>Argentina</controllingFieldValue>
+            <valueName>Existing embryos</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico</controllingFieldValue>
+            <controllingFieldValue>Colombia</controllingFieldValue>
+            <controllingFieldValue>Georgia - GGRC</controllingFieldValue>
+            <valueName>Unknown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USA</controllingFieldValue>
+            <valueName>Process Only Guarantee</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USA</controllingFieldValue>
+            <valueName>Fertility + Process Guarantee - Shared Cycle</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USA</controllingFieldValue>
+            <valueName>Fertility + Process Guarantee - Full Cycle</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USA</controllingFieldValue>
+            <valueName>Prime</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USA</controllingFieldValue>
+            <valueName>Family Plan - Parallel</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USA</controllingFieldValue>
+            <valueName>Family Plan - 2 years</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USA</controllingFieldValue>
+            <controllingFieldValue>Israel</controllingFieldValue>
+            <valueName>PAYG</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colombia</controllingFieldValue>
+            <valueName>Guarantee Plus</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Israel</controllingFieldValue>
+            <valueName>Guarantee with UKR donor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Israel</controllingFieldValue>
+            <valueName>Guarantee with SA donor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Georgia - GGRC</controllingFieldValue>
+            <valueName>PAYG - Egg Donor</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

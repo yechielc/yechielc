@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Citizenship_Lawyer_Local__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to contact with filter to Professional RT</description>
+    <label>Citizenship Lawyer – Local</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Contact.RecordType.Name</field>
+            <operation>equals</operation>
+            <value>Professional</value>
+        </filterItems>
+        <infoMessage>Citizenship Lawyer – Local. Contact type must be Professional</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Journeys (Citizenship Lawyer – Local)</relationshipLabel>
+    <relationshipName>JourneysJFbU</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

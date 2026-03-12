@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PDF_Account_statements_Credit_debit_USD__c</fullName>
+    <formula>IF( ISPICKVAL( Financial_Log__r.Journey__r.Program_Destination__c , &quot;USA&quot;)  || ISPICKVAL( Financial_Log__r.Journey__r.Program_Destination__c , &quot;Israel&quot;) ,  - Amount__c  ,  -Main_Payment_Plan_Amount__c  )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>PDF-Account statements-Credit debit (USD</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

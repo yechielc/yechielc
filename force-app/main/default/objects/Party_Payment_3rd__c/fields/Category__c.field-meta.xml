@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <label>Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agency Fee</fullName>
+                <default>false</default>
+                <label>Agency Fee</label>
+            </value>
+            <value>
+                <fullName>Clinic admin fee</fullName>
+                <default>false</default>
+                <label>Clinic admin fee</label>
+            </value>
+            <value>
+                <fullName>Escrow Account Management</fullName>
+                <default>false</default>
+                <label>Escrow Account Management</label>
+            </value>
+            <value>
+                <fullName>Embryo transfer meds</fullName>
+                <default>false</default>
+                <label>Embryo transfer meds</label>
+            </value>
+            <value>
+                <fullName>Embryo transfer fee</fullName>
+                <default>false</default>
+                <label>Embryo transfer fee</label>
+            </value>
+            <value>
+                <fullName>Unlimited allocation of donor eggs (including fertilization embryo culture and freezing)</fullName>
+                <default>false</default>
+                <label>Unlimited allocation of donor eggs (including fertilization embryo culture and freezing)</label>
+            </value>
+            <value>
+                <fullName>IVF one cycle (self-extraction) in WF</fullName>
+                <default>false</default>
+                <label>IVF one cycle (self-extraction) in WF</label>
+            </value>
+            <value>
+                <fullName>Intended mother medication (self-extraction)</fullName>
+                <default>false</default>
+                <label>Intended mother medication (self-extraction)</label>
+            </value>
+            <value>
+                <fullName>Legal Service Parents</fullName>
+                <default>false</default>
+                <label>Legal Service Parents</label>
+            </value>
+            <value>
+                <fullName>Legal Service Surrogate</fullName>
+                <default>false</default>
+                <label>Legal Service Surrogate</label>
+            </value>
+            <value>
+                <fullName>Parental order+ court fees</fullName>
+                <default>false</default>
+                <label>Parental order+ court fees</label>
+            </value>
+            <value>
+                <fullName>Life insurance (for the Surrogate)</fullName>
+                <default>false</default>
+                <label>Life insurance (for the Surrogate)</label>
+            </value>
+            <value>
+                <fullName>Health Insurance premium (for the surrogate)</fullName>
+                <default>false</default>
+                <label>Health Insurance premium (for the surrogate)</label>
+            </value>
+            <value>
+                <fullName>Health deductible and co-payments</fullName>
+                <default>false</default>
+                <label>Health deductible and co-payments</label>
+            </value>
+            <value>
+                <fullName>Permanent disablement insurance + loss of organs</fullName>
+                <default>false</default>
+                <label>Permanent disablement insurance + loss of organs</label>
+            </value>
+            <value>
+                <fullName>Insurance Review</fullName>
+                <default>false</default>
+                <label>Insurance Review</label>
+            </value>
+            <value>
+                <fullName>Insurance for the child(en)</fullName>
+                <default>false</default>
+                <label>Insurance for the child(en)</label>
+            </value>
+            <value>
+                <fullName>Surrogate Base Compensation + Agency fee</fullName>
+                <default>false</default>
+                <label>Surrogate Base Compensation + Agency fee</label>
+            </value>
+            <value>
+                <fullName>Monthly Allowance Surrogate</fullName>
+                <default>false</default>
+                <label>Monthly Allowance Surrogate</label>
+            </value>
+            <value>
+                <fullName>Embryo Transfer Surrogate Comp</fullName>
+                <default>false</default>
+                <label>Embryo Transfer Surrogate Comp</label>
+            </value>
+            <value>
+                <fullName>Surrogate Screening</fullName>
+                <default>false</default>
+                <label>Surrogate Screening</label>
+            </value>
+            <value>
+                <fullName>Surrogate preparations</fullName>
+                <default>false</default>
+                <label>Surrogate preparations</label>
+            </value>
+            <value>
+                <fullName>Surrogate monitoring</fullName>
+                <default>false</default>
+                <label>Surrogate monitoring</label>
+            </value>
+            <value>
+                <fullName>Surrogate Travel</fullName>
+                <default>false</default>
+                <label>Surrogate Travel</label>
+            </value>
+            <value>
+                <fullName>C- section</fullName>
+                <default>false</default>
+                <label>C- section</label>
+            </value>
+            <value>
+                <fullName>Clothing</fullName>
+                <default>false</default>
+                <label>Clothing</label>
+            </value>
+            <value>
+                <fullName>Housekeeping (if applicable upon bedrest)</fullName>
+                <default>false</default>
+                <label>Housekeeping (if applicable upon bedrest)</label>
+            </value>
+            <value>
+                <fullName>Babysitter (if applicable upon bedrest)</fullName>
+                <default>false</default>
+                <label>Babysitter (if applicable upon bedrest)</label>
+            </value>
+            <value>
+                <fullName>Surrogate and partner lost wages (if applicable upon bedrest)</fullName>
+                <default>false</default>
+                <label>Surrogate and partner lost wages (if applicable upon bedrest)</label>
+            </value>
+            <value>
+                <fullName>Twins/Multiples (if applicable) compensation</fullName>
+                <default>false</default>
+                <label>Twins/Multiples (if applicable) compensation</label>
+            </value>
+            <value>
+                <fullName>Other compensations that may be agreed on the GSA</fullName>
+                <default>false</default>
+                <label>Other compensations that may be agreed on the GSA</label>
+            </value>
+            <value>
+                <fullName>Baby&apos;s birth admission</fullName>
+                <default>false</default>
+                <label>Baby&apos;s birth admission</label>
+            </value>
+            <value>
+                <fullName>Child Health Insurance (if applicable)</fullName>
+                <default>false</default>
+                <label>Child Health Insurance (if applicable)</label>
+            </value>
+            <value>
+                <fullName>FDA Kit</fullName>
+                <default>false</default>
+                <label>FDA Kit</label>
+            </value>
+            <value>
+                <fullName>Embryo Shipping</fullName>
+                <default>false</default>
+                <label>Embryo Shipping</label>
+            </value>
+            <value>
+                <fullName>PGS admin fee</fullName>
+                <default>false</default>
+                <label>PGS admin fee</label>
+            </value>
+            <value>
+                <fullName>PGS for each embryo</fullName>
+                <default>false</default>
+                <label>PGS for each embryo</label>
+            </value>
+            <value>
+                <fullName>Sperm deposit and Shipping</fullName>
+                <default>false</default>
+                <label>Sperm deposit and Shipping</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Gametes Storages</fullName>
+                <default>false</default>
+                <label>Gametes Storages</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

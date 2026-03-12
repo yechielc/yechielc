@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Answer_5_30_days_from_sign_Contract__c</fullName>
+    <description>5. When choosing between the different destination options offered by Tammuz, which of the following factors influenced your decision most?
+5.     מתוך מגוון היעדים שתמוז מציעה, אילו גורמים השפיעו על הבחירה שלכם?</description>
+    <inlineHelpText>5. When choosing between the different destination options offered by Tammuz, which of the following factors influenced your decision most?
+5.     מתוך מגוון היעדים שתמוז מציעה, אילו גורמים השפיעו על הבחירה שלכם?</inlineHelpText>
+    <label>Answer 5 - 30 days from sign Contract</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Average duration of the process</fullName>
+                <default>false</default>
+                <label>Average duration of the process</label>
+            </value>
+            <value>
+                <fullName>Donor variety/genotype in the program</fullName>
+                <default>false</default>
+                <label>Donor variety/genotype in the program</label>
+            </value>
+            <value>
+                <fullName>Geographic distance of the destination</fullName>
+                <default>false</default>
+                <label>Geographic distance of the destination</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Preference for direct communication with the surrogate</fullName>
+                <default>false</default>
+                <label>Preference for direct communication with the surrogate</label>
+            </value>
+            <value>
+                <fullName>Program cost</fullName>
+                <default>false</default>
+                <label>Program cost</label>
+            </value>
+            <value>
+                <fullName>The company&apos;s experience with the program and destination</fullName>
+                <default>false</default>
+                <label>The company&apos;s experience with the program and destination</label>
+            </value>
+            <value>
+                <fullName>אחר</fullName>
+                <default>false</default>
+                <label>אחר</label>
+            </value>
+            <value>
+                <fullName>מגוון/גנוטיפ התורמות בתכנית</fullName>
+                <default>false</default>
+                <label>מגוון/גנוטיפ התורמות בתכנית</label>
+            </value>
+            <value>
+                <fullName>מרחק גיאוגרפי של היעד</fullName>
+                <default>false</default>
+                <label>מרחק גיאוגרפי של היעד</label>
+            </value>
+            <value>
+                <fullName>משך זמן ממוצע  של התהליך</fullName>
+                <default>false</default>
+                <label>משך זמן ממוצע  של התהליך</label>
+            </value>
+            <value>
+                <fullName>ניסיון החברה בתכנית וביעד</fullName>
+                <default>false</default>
+                <label>ניסיון החברה בתכנית וביעד</label>
+            </value>
+            <value>
+                <fullName>עלות התכנית</fullName>
+                <default>false</default>
+                <label>עלות התכנית</label>
+            </value>
+            <value>
+                <fullName>רצון בקשר ישיר עם הפונדקאית</fullName>
+                <default>false</default>
+                <label>רצון בקשר ישיר עם הפונדקאית</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

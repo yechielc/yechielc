@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COL_Monthly_Embryo_transfers</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Account_Number__c</columns>
+    <columns>Household__c</columns>
+    <columns>Intended_Parent__c</columns>
+    <columns>Surrogate_Selection__c</columns>
+    <columns>ET_Date__c</columns>
+    <columns>ET_Number_of_Embryos__c</columns>
+    <columns>Status__c</columns>
+    <columns>Sub_Status__c</columns>
+    <columns>Pregnancy_Week_Days__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ET_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2026</value>
+    </filters>
+    <filters>
+        <field>ET_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>3/31/2026</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>CELA</value>
+    </filters>
+    <filters>
+        <field>Clinic__c</field>
+        <operation>contains</operation>
+        <value>Colombia</value>
+    </filters>
+    <label>COL - Monthly Embryo transfers</label>
+    <sharedTo>
+        <group>Colombia_Group</group>
+    </sharedTo>
+</ListView>

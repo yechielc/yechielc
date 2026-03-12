@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Journey_Process__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Journey__r.Donor_Selection_process_1__c =  Id  , &quot;Process 1&quot;, &quot; &quot;)
+
++ &quot; &quot; +   
+ IF( ISPICKVAL( Journey__r.Plan__c , &quot;Double Guarantee Donor IVF&quot;)  || ISPICKVAL( Journey__r.Plan__c , &quot;Double Guarantee Donor IVF-Parallel&quot;)  || ISPICKVAL( Journey__r.Plan__c , &quot;Double Guarantee Donor IVF-2 Years&quot;)  || ISPICKVAL( Journey__r.Plan__c , &quot;Family Plan - Parallel&quot;)  || ISPICKVAL( Journey__r.Plan__c , &quot;Family Plan - 5 years&quot;)  , IF(Journey__r.Donor_Selection_process_2__c =  Id , &quot;Process 2&quot;, &quot;&quot;), &quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Journey Process</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

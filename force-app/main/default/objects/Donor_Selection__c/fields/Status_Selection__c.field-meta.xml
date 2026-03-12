@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Selection__c</fullName>
+    <label>Status Selection</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agency/clinic  Approval</fullName>
+                <default>false</default>
+                <label>Agency/clinic  Approval</label>
+            </value>
+            <value>
+                <fullName>Match</fullName>
+                <default>false</default>
+                <label>Match</label>
+            </value>
+            <value>
+                <fullName>Inactive</fullName>
+                <default>false</default>
+                <label>Inactive</label>
+            </value>
+            <value>
+                <fullName>Medical Screening</fullName>
+                <default>false</default>
+                <label>Medical Screening</label>
+            </value>
+            <value>
+                <fullName>Legal Agreement</fullName>
+                <default>false</default>
+                <label>Legal Agreement</label>
+            </value>
+            <value>
+                <fullName>Egg Retrivial</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Egg Retrivial</label>
+            </value>
+            <value>
+                <fullName>Fertilization</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Fertilization</label>
+            </value>
+            <value>
+                <fullName>No Match</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>No Match</label>
+            </value>
+            <value>
+                <fullName>Stimulation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Stimulation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
